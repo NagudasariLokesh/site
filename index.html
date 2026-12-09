@@ -4,80 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wedding Invitation Websites · MS Albums Photography</title>
-<meta name="description" content="Beautiful animated wedding invitation websites by MS Albums Photography. Browse our templates, pick your favourite and we make it yours.">
+<meta name="description" content="Animated wedding invitation websites with your photos, music, countdown and venue maps — made by MS Albums Photography and shared in one tap on WhatsApp.">
 <meta name="theme-color" content="#2a0a10">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Wedding Invitation Websites · MS Albums Photography">
-<meta property="og:description" content="Browse our wedding invitation website templates and get yours made with your photos, names and music.">
+<meta property="og:description" content="Browse our designs, preview them like a guest would, and get your own invitation link.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a0a10'/%3E%3Ctext x='32' y='42' font-size='24' text-anchor='middle' fill='%23e3bd63' font-family='serif' font-weight='bold'%3EMS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
+<a class="skip" href="#templates">Skip to templates</a>
 
-<header class="top">
-  <a class="brand" href="#top" aria-label="MS Albums Photography">
+<!-- ================= HEADER ================= -->
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="MS Albums Photography — home">
     <span class="mark">MS</span>
     <span class="brand-text"><b>MS Albums</b><small>Photography</small></span>
   </a>
-  <nav>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+  <nav id="nav" aria-label="Main">
     <a href="#templates">Templates</a>
+    <a href="#included">What's included</a>
+    <a href="#packages">Packages</a>
     <a href="#how">How it works</a>
-    <a href="#contact">Contact</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#order">Get yours</a>
   </nav>
 </header>
 
-<main id="top">
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <p class="eyebrow">MS Albums Photography presents</p>
-    <h1>Wedding Invitation <span class="script">Websites</span></h1>
-    <div class="rule"><b>✦</b></div>
-    <p class="lead">Share your wedding as a beautiful, animated invitation link — with your photos, your music, a live countdown, venue maps and everything your guests need, in one tap on WhatsApp.</p>
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-copy">
+    <p class="te">శుభ వివాహ ఆహ్వానం</p>
+    <p class="eyebrow">MS Albums Photography · Invitation websites</p>
+    <h1>Your wedding, as a <span class="script">link</span> your guests will love</h1>
+    <p class="lead">A beautiful animated invitation with your own photos, music, a live countdown and venue maps — made by your wedding photographers and shared in one tap on WhatsApp.</p>
     <div class="hero-btns">
-      <a class="btn fill" href="#templates">Browse templates</a>
-      <a class="btn" href="#how">How it works</a>
+      <a class="btn fill" href="#templates">Browse designs</a>
+      <a class="btn" href="#order">Start my invitation</a>
     </div>
-  </section>
+    <ul class="ticks">
+      <li>Works on every phone</li>
+      <li>Telugu &amp; English</li>
+      <li>Your song plays on open</li>
+    </ul>
+  </div>
+  <div class="hero-phone">
+    <div class="phone">
+      <div class="phone-screen fit" id="heroScreen"><iframe id="heroFrame" title="Live preview of an invitation" tabindex="0"></iframe></div>
+    </div>
+    <p class="phone-cap">This is a real invitation — tap inside to try it</p>
+  </div>
+</section>
 
-  <!-- ============ TEMPLATES ============ -->
-  <section class="templates" id="templates">
+<!-- ================= STATS STRIP ================= -->
+<div class="strip" role="list">
+  <div role="listitem"><b id="statCount">12</b><span>Designs to choose from</span></div>
+  <div role="listitem"><b>2–3</b><span>Days to deliver</span></div>
+  <div role="listitem"><b>1</b><span>Link to share everywhere</span></div>
+  <div role="listitem"><b>24/7</b><span>Open for your guests</span></div>
+</div>
+
+<!-- ================= TEMPLATES ================= -->
+<section class="templates" id="templates">
+  <div class="head reveal">
     <p class="eyebrow dark">Our collection</p>
-    <h2>Choose your template</h2>
+    <h2>Choose your design</h2>
     <div class="rule dark"><b>✦</b></div>
-    <p class="sub">Open any template to see it live exactly as your guests would. Found one you like? Tap <em>Choose this</em> and send us a message.</p>
-    <div class="grid" id="grid"><!-- cards are created by gallery.js --></div>
-  </section>
+    <p class="sub">Tap <em>Preview</em> to open any design in a phone, exactly as your guests will see it.</p>
+  </div>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="how" id="how">
+  <div class="toolbar reveal">
+    <div class="chips" id="chips" role="group" aria-label="Filter by style"></div>
+    <label class="switch"><input type="checkbox" id="hideDrafts"><span class="track"></span><span class="switch-label">Hide drafts &amp; duplicates</span></label>
+  </div>
+  <p class="count" id="resultCount" aria-live="polite"></p>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No designs match this filter.</p>
+</section>
+
+<!-- ================= WHAT'S INCLUDED ================= -->
+<section class="included" id="included">
+  <div class="head reveal">
+    <p class="eyebrow">Everything in one link</p>
+    <h2>What's included</h2>
+    <div class="rule"><b>✦</b></div>
+  </div>
+  <div class="features">
+    <article class="feat reveal"><span class="ico" aria-hidden="true">📸</span><h3>Your photos</h3><p>Pre-wedding and portrait shots framed beautifully, plus a full gallery guests can zoom into.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true">♪</span><h3>Your song</h3><p>Pick the music. It fades in softly when your guest opens the invitation.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true">⏳</span><h3>Live countdown</h3><p>Days, hours and minutes to the muhurtham, ticking in real time.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true">📍</span><h3>Venue maps</h3><p>One tap opens Google Maps for every function — no more “send location” messages.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true">📅</span><h3>Add to calendar</h3><p>Guests save the date straight to their phone so nobody forgets.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true">🪔</span><h3>Telugu &amp; English</h3><p>Blessings, names and family details in the traditional wording you prefer.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true">📱</span><h3>Mobile first</h3><p>Fast on any Android or iPhone. Nothing to install, nothing to download.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true">🔗</span><h3>One link</h3><p>Share on WhatsApp, Instagram or print the QR on your card. Same link, everywhere.</p></article>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section class="packages" id="packages">
+  <div class="head reveal">
+    <p class="eyebrow dark">Simple pricing</p>
+    <h2>Packages</h2>
+    <div class="rule dark"><b>✦</b></div>
+    <p class="sub">Starting prices. Final quote depends on how much you want customised.</p>
+  </div>
+  <!-- SAMPLE PRICES — replace the amounts and lists below with your real packages -->
+  <div class="pkgs">
+    <article class="pkg reveal">
+      <h3>Essential</h3>
+      <p class="price"><small>from</small> ₹1,999</p>
+      <ul>
+        <li>Any ready-made design</li>
+        <li>Your names, date &amp; venue</li>
+        <li>2 photos</li>
+        <li>Countdown &amp; map links</li>
+      </ul>
+      <a class="btn dark" href="#order" data-pkg="Essential">Choose Essential</a>
+    </article>
+    <article class="pkg popular reveal">
+      <span class="ribbon">Most popular</span>
+      <h3>Classic</h3>
+      <p class="price"><small>from</small> ₹3,499</p>
+      <ul>
+        <li>Everything in Essential</li>
+        <li>Photo gallery (up to 12)</li>
+        <li>Your choice of song</li>
+        <li>Add-to-calendar buttons</li>
+        <li>Free changes for 7 days</li>
+      </ul>
+      <a class="btn dark fill" href="#order" data-pkg="Classic">Choose Classic</a>
+    </article>
+    <article class="pkg reveal">
+      <h3>Royal</h3>
+      <p class="price"><small>from</small> ₹5,999</p>
+      <ul>
+        <li>Everything in Classic</li>
+        <li>Custom colours &amp; wording</li>
+        <li>Unlimited gallery photos</li>
+        <li>QR code for your printed card</li>
+        <li>Priority delivery</li>
+      </ul>
+      <a class="btn dark" href="#order" data-pkg="Royal">Choose Royal</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how" id="how">
+  <div class="head reveal">
     <p class="eyebrow">Simple &amp; quick</p>
     <h2>How it works</h2>
     <div class="rule"><b>✦</b></div>
-    <ol class="steps">
-      <li><span>1</span><h3>Pick a template</h3><p>Open the demos and choose the one that feels like your wedding.</p></li>
-      <li><span>2</span><h3>Send your details</h3><p>Names, date, venue, family details, your best photos and a favourite song.</p></li>
-      <li><span>3</span><h3>Get your link</h3><p>We build it and send you one link to share with family &amp; friends.</p></li>
-    </ol>
-  </section>
+  </div>
+  <ol class="steps">
+    <li class="reveal"><span>1</span><h3>Pick a design</h3><p>Preview the designs and choose the one that feels like your wedding.</p></li>
+    <li class="reveal"><span>2</span><h3>Send your details</h3><p>Fill the short form below: names, date, venue, family details, photos and a song.</p></li>
+    <li class="reveal"><span>3</span><h3>Review the draft</h3><p>We send a private preview link. Ask for any changes and we update it.</p></li>
+    <li class="reveal"><span>4</span><h3>Share your link</h3><p>Once you approve, you get the final link and QR to send to everyone.</p></li>
+  </ol>
+</section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="contact" id="contact">
-    <p class="eyebrow dark">Let's make yours</p>
-    <h2>Get in touch</h2>
+<!-- ================= ORDER FORM ================= -->
+<section class="order" id="order">
+  <div class="head reveal">
+    <p class="eyebrow dark">Let's begin</p>
+    <h2>Start your invitation</h2>
     <div class="rule dark"><b>✦</b></div>
-    <p class="sub">Tell us which template you like and we will take care of the rest.</p>
+    <p class="sub">Fill what you know — you can send the rest later. This opens WhatsApp with your details ready to send.</p>
+  </div>
+
+  <form class="form reveal" id="orderForm" novalidate>
+    <div class="row">
+      <label>Design
+        <select id="fTemplate" name="template"></select>
+      </label>
+      <label>Package
+        <select id="fPackage" name="package">
+          <option>Not sure yet</option>
+          <option>Essential</option>
+          <option>Classic</option>
+          <option>Royal</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Groom's name <span class="req">*</span>
+        <input id="fGroom" name="groom" type="text" autocomplete="off" required placeholder="e.g. Durga Prasad">
+      </label>
+      <label>Bride's name <span class="req">*</span>
+        <input id="fBride" name="bride" type="text" autocomplete="off" required placeholder="e.g. Vireesha">
+      </label>
+    </div>
+    <div class="row">
+      <label>Wedding date
+        <input id="fDate" name="date" type="date">
+      </label>
+      <label>Venue &amp; city
+        <input id="fVenue" name="venue" type="text" autocomplete="off" placeholder="e.g. Convention Hall, Kakinada">
+      </label>
+    </div>
+    <div class="row">
+      <label>Your name <span class="req">*</span>
+        <input id="fName" name="name" type="text" autocomplete="name" required placeholder="So we know who to reply to">
+      </label>
+      <label>Your phone <span class="req">*</span>
+        <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile number">
+      </label>
+    </div>
+    <label>Anything else?
+      <textarea id="fNotes" name="notes" rows="3" placeholder="Song name, language (Telugu / English), functions to include, special requests…"></textarea>
+    </label>
+    <p class="form-error" id="formError" role="alert" hidden></p>
+    <button class="btn dark fill big" type="submit">Send on WhatsApp</button>
+    <p class="form-note" id="formNote" hidden></p>
+  </form>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="head reveal">
+    <p class="eyebrow">Good to know</p>
+    <h2>Questions, answered</h2>
+    <div class="rule"><b>✦</b></div>
+  </div>
+  <div class="faq-list">
+    <details class="reveal"><summary>What do you need from me?</summary><p>Names of the couple and parents, date and time of each function, venue addresses, 2–12 of your best photos and, if you like, a song. A photo of your printed card is enough to copy the wording from.</p></details>
+    <details class="reveal"><summary>How long does it take?</summary><p>Usually 2–3 days from when we have your details and photos. Tell us your wedding date and we will plan around it.</p></details>
+    <details class="reveal"><summary>Can I change the date or venue later?</summary><p>Yes. The link stays the same — we update the page, so everyone who already has it sees the new details.</p></details>
+    <details class="reveal"><summary>Do guests need to install anything?</summary><p>No. They tap the link on WhatsApp and it opens in their browser on any phone, tablet or computer.</p></details>
+    <details class="reveal"><summary>Can I use my own song?</summary><p>Yes. Send us the song and we will add it. It starts only when the guest taps to open the invitation, and there is a button to mute it.</p></details>
+    <details class="reveal"><summary>Is the invitation in Telugu or English?</summary><p>Both. The traditional designs carry the Telugu blessing and can have your wording in Telugu, English or a mix.</p></details>
+    <details class="reveal"><summary>How do I pay?</summary><p>We confirm the amount on WhatsApp once you approve the draft. Payment details are shared there.</p></details>
+  </div>
+</section>
+
+<!-- ================= ABOUT / CONTACT ================= -->
+<section class="about" id="contact">
+  <div class="about-box reveal">
+    <span class="mark big">MS</span>
+    <p class="eyebrow dark">About the studio</p>
+    <h2>MS Albums Photography</h2>
+    <div class="rule"><b>✦</b></div>
+    <p class="about-text">We photograph weddings and design the albums that hold them. Your invitation is the first thing your guests see of your wedding, so we build it with the same care as your photographs — using your own pictures, in your own style.</p>
     <div class="contact-btns" id="contactBtns"></div>
     <p class="note" id="contactNote" hidden>Contact details are not added yet — open <code>gallery.js</code> and fill in the <code>STUDIO</code> block at the top.</p>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer>
   <span class="mark small">MS</span>
   <p class="foot-name">MS Albums Photography</p>
   <p class="foot-sub" id="footSub">Wedding photography &amp; invitation websites</p>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="#templates">Templates</a><a href="#packages">Packages</a><a href="#order">Order</a><a href="#faq">FAQ</a>
+  </nav>
   <p class="copy">&copy; <span id="year"></span> MS Albums Photography. All rights reserved.</p>
 </footer>
+
+<a class="float-wa" id="floatWa" href="#order" aria-label="Start your invitation" hidden>
+  <span aria-hidden="true">💬</span><b>Get yours</b>
+</a>
+
+<!-- ================= PREVIEW MODAL ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-close aria-label="Close preview">&times;</button>
+    <div class="modal-grid">
+      <div class="modal-phone">
+        <div class="phone big">
+          <div class="phone-screen fit" id="mScreen"><iframe id="mFrame" title="Template preview"></iframe></div>
+        </div>
+      </div>
+      <div class="modal-info">
+        <p class="eyebrow dark" id="mStyle"></p>
+        <h3 id="mTitle"></h3>
+        <p class="m-tags" id="mTags"></p>
+        <p class="m-warn" id="mWarn" hidden></p>
+        <p id="mDesc"></p>
+        <ul class="m-feats" id="mFeats"></ul>
+        <div class="m-actions">
+          <button class="btn dark fill" type="button" id="mChoose">Choose this design</button>
+          <a class="btn dark" id="mOpen" target="_blank" rel="noopener" href="#">Open full page</a>
+        </div>
+        <div class="m-nav">
+          <button type="button" id="mPrev" aria-label="Previous design">‹ Previous</button>
+          <span id="mPos"></span>
+          <button type="button" id="mNext" aria-label="Next design">Next ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="gallery.js"></script>
 </body>
