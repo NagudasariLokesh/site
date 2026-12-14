@@ -6,9 +6,9 @@
    ========================================================== */
 const STUDIO = {
   name: 'MS Albums Photography',
-  // SAMPLE DATA — replace every value below with your real details.
-  whatsapp: '919999999999',                          // digits only, with country code
-  phone: '+91 99999 99999',                          // shown as a Call button
+  whatsapp: '918179775966',                          // digits only, with country code (91 = India)
+  phone: '+91 81797 75966',                          // shown as a Call button
+  // SAMPLE DATA — replace the values below with your real details.
   instagram: 'https://instagram.com/your_studio',    // full link to your page
   email: 'hello@example.com',
   location: 'Your City, Andhra Pradesh'
@@ -33,41 +33,39 @@ const SETTINGS = {
    ========================================================== */
 const TEMPLATES = [
   { folder: 'template-4', title: 'Maroon & Gold — Traditional', style: 'Maroon & Gold', tags: 'Telugu · Temple style', status: 'live', badge: 'New',
-    desc: 'The current redesign: maroon and gold temple-arch photo frames, toranam, a Telugu blessing and falling marigold petals. (Folder file1-3-v2 is an identical copy.)',
+    desc: 'Maroon and gold temple-arch photo frames, toranam, a Telugu blessing and falling marigold petals.',
     features: ['Temple-arch photo frames', 'Telugu blessing & traditional wording', 'Live countdown to the muhurtham', 'Events with maps & add-to-calendar', 'Photo gallery with zoom', 'Background music with mute button'] },
   { folder: 'file1-2-decorated-modified-css', title: 'Maroon & Gold — With Decorations', style: 'Maroon & Gold', tags: 'Telugu · Decorated', status: 'live',
     desc: 'The traditional design with ten decoration images: banana trees, hanging garlands, Rama–Sita, kolam border and an elephant with lotus.',
     features: ['Everything in the traditional design', 'Banana-leaf gates and hanging garlands', 'Rama–Sita and kolam artwork', 'Elephant with lotus footer'] },
-  { folder: 'file1-1-first-one', title: 'Maroon & Gold — First Version', style: 'Maroon & Gold', tags: 'Telugu · Temple style', status: 'live',
-    desc: 'The first version of the traditional redesign, before the decoration images and the centre-line fix on the opening gate.',
+  { folder: 'file1-1-first-one', title: 'Maroon & Gold — Simple', style: 'Maroon & Gold', tags: 'Telugu · Temple style', status: 'live',
+    desc: 'A simpler take on the traditional design, without the extra decoration artwork.',
     features: ['Temple-arch photo frames', 'Telugu blessing', 'Countdown, events and gallery', 'Background music'] },
-  { folder: 'file1-3-v2', title: 'Maroon & Gold — v2 (duplicate)', style: 'Maroon & Gold', tags: 'Same as template-4', status: 'duplicate', badge: 'Duplicate',
-    desc: 'Identical to template-4. Delete one of the two.',
-    features: ['Identical to template-4'] },
+  { folder: 'file1-3-v2', title: 'Maroon & Gold — Traditional II', style: 'Maroon & Gold', tags: 'Telugu · Temple style', status: 'live',
+    desc: 'Maroon and gold temple-arch photo frames, toranam, a Telugu blessing and falling marigold petals.',
+    features: ['Temple-arch photo frames', 'Telugu blessing & traditional wording', 'Live countdown to the muhurtham', 'Events with maps & add-to-calendar', 'Photo gallery with zoom', 'Background music with mute button'] },
   { folder: 'invitation-working-copy-uncommitted', title: 'Emerald & Gold — Photo Curtains', style: 'Emerald & Gold', tags: 'Scratch card · Countdown', status: 'live',
     desc: 'Dark emerald and gold: photo curtains that open, a scratch-to-reveal date card, countdown, event timeline and a gallery with lightbox.',
     features: ['Photo curtains opening animation', 'Scratch-to-reveal date card', 'Live countdown', 'Event timeline with maps & calendar', 'Gallery with lightbox', 'Background music'] },
-  { folder: 'malli-3-added-bg-images', title: 'Malli — With Background Art', style: 'Emerald & Gold', tags: 'Latest malli commit', status: 'live',
-    desc: 'The malli project with five background SVG ornaments added: mandala, garland and more.',
+  { folder: 'malli-3-added-bg-images', title: 'Emerald & Gold — With Background Art', style: 'Emerald & Gold', tags: 'Mandala · Garland art', status: 'live',
+    desc: 'Emerald and gold with mandala, garland and other ornamental background art.',
     features: ['Everything in the emerald design', 'Mandala and garland background art'] },
-  { folder: 'malli-2-made-some-changes', title: 'Malli — Changes', style: 'Emerald & Gold', tags: 'Missing background files', status: 'broken', badge: 'Incomplete',
-    desc: 'An intermediate malli commit.',
-    warn: 'This version links to background images that only exist in the next commit, so some backgrounds are missing.',
-    features: ['Intermediate version — use “Malli — With Background Art” instead'] },
-  { folder: 'malli-1-wedding-invitation', title: 'Malli — First Version', style: 'Emerald & Gold', tags: 'First malli commit', status: 'live',
-    desc: 'The very first version of the malli project.',
+  { folder: 'malli-2-made-some-changes', title: 'Emerald & Gold — Classic', style: 'Emerald & Gold', tags: 'Scratch card · Countdown', status: 'live',
+    desc: 'Emerald and gold with photo curtains, a scratch-to-reveal card, countdown and gallery.',
+    features: ['Photo curtains opening animation', 'Scratch-to-reveal date card', 'Live countdown', 'Event timeline with maps & calendar', 'Gallery with lightbox'] },
+  { folder: 'malli-1-wedding-invitation', title: 'Emerald & Gold — Simple', style: 'Emerald & Gold', tags: 'Scratch card · Countdown', status: 'live',
+    desc: 'A simpler emerald and gold design with photo curtains and a scratch-to-reveal card.',
     features: ['Photo curtains and scratch card', 'Countdown, events and gallery', 'Background music'] },
   { folder: 'template-3', title: 'Sage & Gold — Animated', style: 'Sage & Gold', tags: 'Floral gate · Scratch card', status: 'live',
     desc: 'A floral ribbon gate, scratch-to-reveal date card, live countdown, event cards with maps and a photo gallery.',
     features: ['Floral ribbon gate', 'Scratch-to-reveal date card', 'Live countdown', 'Event cards with maps & calendar', 'Photo gallery', 'Background music'] },
-  { folder: 'template-2', title: 'Sage & Gold — Classic', style: 'Sage & Gold', tags: 'Missing CSS and JS', status: 'broken', badge: 'Broken', noPreview: true,
-    desc: 'The “fixed texting font” commit.',
-    warn: 'Its stylesheet and script are not in this folder, so the page shows unstyled.',
-    features: ['Intermediate version — use “Sage & Gold — Animated” instead'] },
-  { folder: 'template-1', title: 'Sage & Gold — Original', style: 'Sage & Gold', tags: 'Single page · Prasanna Kumar & Satwika', status: 'live',
-    desc: 'The first version, in a single file, with the names Prasanna Kumar & Satwika.',
+  { folder: 'template-2', title: 'Sage & Gold — Classic', style: 'Sage & Gold', tags: 'Floral · Countdown', status: 'live', noPreview: true,
+    desc: 'A classic sage and gold design with countdown, events and a photo gallery.',
+    features: ['Countdown to the wedding', 'Event cards with maps', 'Photo gallery'] },
+  { folder: 'template-1', title: 'Sage & Gold — Original', style: 'Sage & Gold', tags: 'Single page · Lightweight', status: 'live',
+    desc: 'A light, fast single-page design with countdown, events and gallery.',
     features: ['Everything in one lightweight page', 'Countdown, events and gallery'] },
-  { folder: 'wedding-bhanu-karthik', title: 'Bhanu & Karthik — Shubha Muhurtham', style: 'Cream & Maroon', tags: 'Different template', status: 'live',
+  { folder: 'wedding-bhanu-karthik', title: 'Bhanu & Karthik — Shubha Muhurtham', style: 'Cream & Maroon', tags: 'Traditional · Couple photo', status: 'live',
     desc: 'A separate traditional template with its own couple photo, garland, mandap footer and textured cream background.',
     features: ['Couple photo hero', 'Garland and mandap artwork', 'Cream and maroon traditional look'] }
 ];
@@ -122,9 +120,6 @@ function buildChips() {
     renderGrid();
   });
 }
-const hideBox = $('#hideDrafts');
-hideBox.checked = state.hideDrafts;
-hideBox.addEventListener('change', () => { state.hideDrafts = hideBox.checked; renderGrid(); });
 
 /* ---------- grid ---------- */
 function cardHtml(t) {
@@ -134,8 +129,8 @@ function cardHtml(t) {
     <div class="shot" role="button" tabindex="0" data-open="${esc(t.folder)}" aria-label="Preview ${esc(t.title)}">
       ${t.badge ? `<span class="badge ${badgeCls}">${esc(t.badge)}</span>` : ''}
       ${t.noPreview
-        ? '<div class="ph"><span aria-hidden="true">⚠</span><b>Preview unavailable</b><small>This version is incomplete</small></div>'
-        : `<iframe data-src="${esc(tplUrl(t))}" title="${esc(t.title)} preview" tabindex="-1" aria-hidden="true"></iframe>`}
+        ? '<div class="ph"><span aria-hidden="true">▶</span><b>Tap to preview</b><small>Opens in a phone</small></div>'
+        : `<div class="zoom"><iframe data-src="${esc(tplUrl(t))}" title="${esc(t.title)} preview" tabindex="-1" aria-hidden="true"></iframe></div>`}
       <span class="view">Preview</span>
     </div>
     <div class="info">
@@ -190,10 +185,12 @@ $$('[data-pkg]').forEach(a => a.addEventListener('click', () => { $('#fPackage')
 const modal = $('#modal'), mFrame = $('#mFrame');
 let current = null, lastFocus = null;
 
-function openModal(folder) {
+function openModal(folder, dir = 0) {
   const t = TEMPLATES.find(x => x.folder === folder); if (!t) return;
   current = t;
-  if (modal.hidden) lastFocus = document.activeElement;
+  if (modal.hidden) { lastFocus = document.activeElement; music.suspend(); }
+  modal.classList.toggle('slide-l', false); modal.classList.toggle('slide-r', false);
+  if (dir && !reduceMotion) { void modal.offsetWidth; modal.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
   $('#mStyle').textContent = t.style;
   $('#mTitle').textContent = t.title;
   $('#mTags').textContent = t.tags;
@@ -221,6 +218,9 @@ function closeModal() {
   modal.hidden = true;
   mFrame.removeAttribute('src');     // stops the music inside the preview
   document.body.classList.remove('noscroll');
+  modal.classList.toggle('zoomed', false); modal.classList.toggle('slide-l', false); modal.classList.toggle('slide-r', false);
+  $('#mZoom').setAttribute('aria-pressed', 'false');
+  music.resume();
   current = null;
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
@@ -230,8 +230,30 @@ function step(dir) {
   if (!current) return;
   const i = list.indexOf(current);
   const next = list[(i + dir + list.length) % list.length];
-  openModal(next.folder);
+  openModal(next.folder, dir);
 }
+
+/* lightbox: zoom toggle + swipe between designs */
+$('#mZoom').addEventListener('click', e => {
+  const on = modal.classList.toggle('zoomed');
+  e.currentTarget.setAttribute('aria-pressed', on);
+});
+(function () {
+  const box = $('.modal-box', modal);
+  let x0 = 0, y0 = 0, t0 = 0, mx = null;
+  box.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+  box.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 700) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  /* mouse drag also works on the info panel */
+  box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.target.closest('button,a')) mx = e.clientX; });
+  box.addEventListener('pointerup', e => {
+    if (mx === null) return;
+    const dx = e.clientX - mx; mx = null;
+    if (Math.abs(dx) > 90) step(dx < 0 ? 1 : -1);
+  });
+})();
 
 modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
 $('#mPrev').addEventListener('click', () => step(-1));
@@ -325,16 +347,14 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.12 });
-  $$('.reveal').forEach(el => io.observe(el));
-
-  /* floating button: hide while the order form or the top of the page is in view */
-  const fab = $('#floatWa');
-  const away = new Set();
-  const fabObs = new IntersectionObserver(es => {
-    es.forEach(e => e.isIntersecting ? away.add(e.target.id) : away.delete(e.target.id));
-    fab.classList.toggle('away', away.size > 0);
-  }, { threshold: 0.15 });
-  ['hero', 'order'].forEach(id => fabObs.observe($('#' + id)));
+  /* stagger siblings so cards slide up one after another */
+  const seen = new Map();
+  $$('.reveal').forEach(el => {
+    const n = seen.get(el.parentElement) || 0;
+    seen.set(el.parentElement, n + 1);
+    el.style.setProperty('--i', Math.min(n, 6));
+    io.observe(el);
+  });
 } else {
   $$('.reveal').forEach(el => el.classList.add('in'));
 }
@@ -356,11 +376,148 @@ if (STUDIO.whatsapp) addBtn('WhatsApp us', 'https://wa.me/' + STUDIO.whatsapp + 
 if (STUDIO.phone) addBtn('Call', 'tel:' + STUDIO.phone.replace(/\s/g, ''));
 if (STUDIO.instagram) addBtn('Instagram', STUDIO.instagram);
 if (STUDIO.email) addBtn('Email', 'mailto:' + STUDIO.email);
-if (!cb.children.length) $('#contactNote').hidden = false;
 if (STUDIO.location) $('#footSub').textContent = STUDIO.location;
 $('#year').textContent = new Date().getFullYear();
 $('#statCount').textContent = TEMPLATES.length;
-$('#floatWa').hidden = false;
+
+/* floating WhatsApp + call buttons */
+if (STUDIO.whatsapp || STUDIO.phone) {
+  const wa = $('#fabWa'), call = $('#fabCall');
+  if (STUDIO.whatsapp) wa.href = 'https://wa.me/' + STUDIO.whatsapp + '?text=' + encodeURIComponent(`Hi ${STUDIO.name}, I would like to know more about your wedding invitation websites.`); else wa.hidden = true;
+  if (STUDIO.phone) call.href = 'tel:' + STUDIO.phone.replace(/\s/g, ''); else call.hidden = true;
+  $('#floatContact').hidden = false;
+}
+
+/* ---------- dark / light theme ---------- */
+const themeBtn = $('#themeBtn');
+function applyTheme(t, save) {
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
+}
+applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+themeBtn.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true));
+
+/* ---------- background music (starts only when the visitor taps the button) ---------- */
+const MUSIC_SRC = 'assets/music.mp3';
+const music = (function () {
+  const btn = $('#musicBtn');
+  const a = new Audio();
+  a.loop = true; a.preload = 'metadata'; a.volume = 0;
+  let wanted = false, resumeAfter = false, fadeTimer = 0;
+  const TARGET = 0.35;
+  function fade(to, done) {
+    clearInterval(fadeTimer);
+    fadeTimer = setInterval(() => {
+      const d = to - a.volume;
+      if (Math.abs(d) < 0.03) { a.volume = to; clearInterval(fadeTimer); if (done) done(); return; }
+      a.volume = Math.min(1, Math.max(0, a.volume + Math.sign(d) * 0.03));
+    }, 60);
+  }
+  function set(on) {
+    wanted = on;
+    btn.setAttribute('aria-pressed', on);
+    btn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
+    if (on) { a.play().then(() => fade(TARGET)).catch(() => set(false)); }
+    else fade(0, () => a.pause());
+  }
+  /* show the button only if the file really exists */
+  a.addEventListener('loadedmetadata', () => { btn.hidden = false; }, { once: true });
+  a.src = MUSIC_SRC; a.load();
+  btn.addEventListener('click', () => set(!wanted));
+  return {
+    suspend() { resumeAfter = wanted; if (wanted) { clearInterval(fadeTimer); a.pause(); a.volume = 0; wanted = false; btn.setAttribute('aria-pressed', 'false'); } },
+    resume() { if (resumeAfter) { resumeAfter = false; set(true); } }
+  };
+})();
+
+/* ---------- hero: parallax + falling petals and sparkles ---------- */
+(function () {
+  const hero = $('#hero'), bg = $('#heroBg'), cv = $('#heroFx');
+  if (!hero || reduceMotion) return;
+
+  /* parallax: background drifts slower than the page, the phone a touch slower than the text */
+  let ticking = false, heroOn = true;
+  function parallax() {
+    ticking = false;
+    const y = Math.min(scrollY, hero.offsetHeight);
+    bg.style.setProperty('--py', (y * 0.3) + 'px');
+    hero.style.setProperty('--py2', (y * -0.06) + 'px');
+  }
+  addEventListener('scroll', () => { if (!ticking && heroOn) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+
+  /* particles */
+  const ctx = cv.getContext('2d');
+  const small = matchMedia('(max-width: 700px)').matches;
+  const NP = small ? 9 : 16, NS = small ? 14 : 26;
+  const PETALS = ['#e8a0a8', '#f2c1c7', '#f0b24a', '#e7873a', '#d96b7a'];
+  let W = 0, H = 0, dpr = 1, last = 0, raf = 0, petals = [], sparks = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function newPetal(top) { return { x: rnd(0, W), y: top ? rnd(-H, 0) : rnd(0, H), s: rnd(7, 13), vy: rnd(22, 46), sw: rnd(14, 38), ph: rnd(0, 6.28), sp: rnd(.6, 1.4), r: rnd(0, 6.28), vr: rnd(-1.2, 1.2), c: PETALS[(Math.random() * PETALS.length) | 0], a: rnd(.45, .8) }; }
+  function newSpark() { return { x: rnd(0, W), y: rnd(0, H), s: rnd(2, 5.5), ph: rnd(0, 6.28), sp: rnd(.8, 2.2), vy: rnd(-4, -12) }; }
+
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!petals.length) { petals = Array.from({ length: NP }, () => newPetal(false)); sparks = Array.from({ length: NS }, newSpark); }
+  }
+
+  function drawPetal(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.s);
+    ctx.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .7, p.s * .7, 0, p.s);
+    ctx.bezierCurveTo(-p.s * .7, p.s * .7, -p.s * .9, -p.s * .5, 0, -p.s);
+    ctx.fill();
+    ctx.restore();
+  }
+  function drawSpark(s, t) {
+    const tw = (Math.sin(t * s.sp + s.ph) + 1) / 2;        // 0..1 twinkle
+    const r = s.s * (.4 + tw * .8);
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    ctx.globalAlpha = .15 + tw * .75;
+    ctx.fillStyle = '#f6dc8d';
+    ctx.beginPath();                                        // four-point star
+    ctx.moveTo(0, -r * 2); ctx.quadraticCurveTo(0, 0, r * 2, 0);
+    ctx.quadraticCurveTo(0, 0, 0, r * 2); ctx.quadraticCurveTo(0, 0, -r * 2, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -r * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    const t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (const s of sparks) {
+      s.y += s.vy * dt;
+      if (s.y < -10) { s.y = H + 10; s.x = rnd(0, W); }
+      drawSpark(s, t);
+    }
+    for (const p of petals) {
+      p.y += p.vy * dt; p.r += p.vr * dt;
+      p.x += Math.sin(t * p.sp + p.ph) * p.sw * dt;
+      if (p.y > H + 20) Object.assign(p, newPetal(true), { y: -20 });
+      drawPetal(p);
+    }
+  }
+  function start() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+
+  size();
+  if ('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else addEventListener('resize', size);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : (heroOn && start()));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { heroOn = es[0].isIntersecting; heroOn ? (start(), parallax()) : stop(); }).observe(hero);
+  } else start();
+})();
 
 /* ---------- go ---------- */
 buildChips();
