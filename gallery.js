@@ -180,11 +180,11 @@ if (!ro) addEventListener('resize', () => $$('.fit, .shot').forEach(fit));
 
 /* ---------- lazy-load card previews ---------- */
 const lazy = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
   const f = e.target.querySelector('iframe');
-  if (f && !f.src) f.src = f.dataset.src;
-  lazy.unobserve(e.target);
-}), { rootMargin: '300px' }) : null;
+  if (!f) return;
+  if (e.isIntersecting) { if (f.getAttribute('src') !== f.dataset.src) f.src = f.dataset.src; }   // load when near the screen
+  else if (f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') f.src = 'about:blank';                        // unload when far away: frees memory on phones
+}), { rootMargin: '500px' }) : null;
 
 /* ---------- state ---------- */
 const state = { style: 'All', hideDrafts: SETTINGS.hideDraftsByDefault };

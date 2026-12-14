@@ -525,3 +525,11 @@ body[data-layout=poster] .hero .amp{font-size:.5em}
   body[data-layout=split] .hero-frame::after{background:linear-gradient(180deg,transparent 0,transparent 6%,color-mix(in srgb,var(--bg2) 60%,transparent) 34%,color-mix(in srgb,var(--bg2) 94%,transparent) 54%,var(--bg2) 70%)}
   body[data-layout=split] .hero-text{padding-top:34vh;text-shadow:none}
 }
+
+/* gallery thumbnails (?card=1): a frozen still — nothing animates, so 40 previews cost almost nothing */
+body[data-card] *,body[data-card] *::before,body[data-card] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body[data-card] .fx{opacity:.5}
+body[data-card] .hero h1 .ch{opacity:1!important;transform:none!important}
+body[data-card] .rv,body[data-card] .rv:not(.in){opacity:1!important;transform:none!important;filter:none!important;translate:none!important;scale:none!important;rotate:none!important}
+section{content-visibility:auto;contain-intrinsic-size:auto 700px}
+body[data-card] section{content-visibility:visible}

@@ -13,6 +13,7 @@
   B.dataset.layout = C.layout || 'arch';
   B.dataset.intro = card ? 'none' : (C.intro || 'none');
   B.dataset.reveal = C.reveal || 'fade-up';
+  if (card) B.dataset.card = '1';          // gallery thumbnail: frozen, no timers or animation loops
   B.dataset.cd = C.cd || 'boxes';
   B.dataset.ev = C.ev || 'cards';          // cards | rows | ticket | round
   B.dataset.gal = C.gal || 'grid';         // grid | strip | polaroid | masonry | feature
@@ -99,7 +100,6 @@
   /* ---------- dates ---------- */
   const fmt = (d, o) => d.toLocaleDateString('en-IN', o);
   const longDate = fmt(when, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const timeTxt = C.time || when.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
   const mapUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   function ics(title, d, where) {
     const p = n => String(n).padStart(2, '0');
@@ -269,11 +269,11 @@
   /* thin gold progress line along the top while scrolling */
   const prog = $('#prog');
   const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (!card) addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- scroll reveal ---------- */
   const rv = $$('.rv');
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window && !reduce && !card) {
     const seen = new Map();
     rv.forEach(el => { const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1); el.style.setProperty('--d', Math.min(n, 6) * 90 + 'ms'); });
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
@@ -295,7 +295,7 @@
       }
     }
   }
-  tick(); setInterval(tick, 1000);
+  tick(); if (!card) setInterval(tick, 1000);
 
   /* ---------- gallery lightbox (swipe + keys) ---------- */
   const lb = $('#lb'); let li = 0, x0 = 0;
@@ -373,7 +373,7 @@
     if (kind === 'flowers') { p.s = R(6, 12); }
     return p;
   }
-  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (!parts.length && kind !== 'none') { const n = Math.round(COUNT[kind] * (W < 600 ? .6 : 1) * (card ? .6 : 1)); parts = Array.from({ length: n }, () => mk(true)); } }
+  function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (!parts.length && kind !== 'none') { const n = Math.round(COUNT[kind] * (W < 600 || (navigator.hardwareConcurrency || 8) <= 4 ? .6 : 1) * (card ? .6 : 1)); parts = Array.from({ length: n }, () => mk(true)); } }
   function draw(p, t) {
     ctx.save(); ctx.translate(p.x, p.y); ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.strokeStyle = p.c;
     const s = p.s;
@@ -425,8 +425,8 @@
   if (kind !== 'none' && !reduce) {
     size(); addEventListener('resize', size);
     const go = () => { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else go(); });
-    go();
+    if (!card) document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else go(); });
+    if (card) { frame(performance.now()); cancelAnimationFrame(raf); raf = 0; } else go();   // thumbnails: paint one still frame only
   } else cv.hidden = true;
 
   /* ---------- taps: petal bursts, lamps, bells, names, long-press ---------- */
