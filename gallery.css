@@ -359,3 +359,5 @@ footer{text-align:center;padding:2.6rem 1rem 7rem;background:var(--maroon2);colo
   .ph b{font-size:.76rem}.ph small{font-size:.8rem}.ph span{width:40px;height:40px;font-size:1.1rem}
   .toolbar{padding:.8rem}
 }
+.shot .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .thumb,.shot:focus-visible .thumb{transform:scale(1.07)}

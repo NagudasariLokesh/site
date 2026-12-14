@@ -409,9 +409,9 @@ body[data-ev=rows] .ev,body[data-layout=poster] .ev,body[data-layout=minimal] .e
 
 /* rangoli lines draw themselves in */
 @media(prefers-reduced-motion:no-preference){
-  .orn svg *,.intro-orn svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.6s ease forwards}
-  .orn svg *:nth-child(2n),.intro-orn svg *:nth-child(2n){animation-delay:.5s}
-  .orn svg *:nth-child(3n),.intro-orn svg *:nth-child(3n){animation-delay:1s}
+  .hero .orn svg *,.intro-orn svg *{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.6s ease forwards}
+  .hero .orn svg *:nth-child(2n),.intro-orn svg *:nth-child(2n){animation-delay:.5s}
+  .hero .orn svg *:nth-child(3n),.intro-orn svg *:nth-child(3n){animation-delay:1s}
 }
 @keyframes draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
@@ -533,3 +533,5 @@ body[data-card] .hero h1 .ch{opacity:1!important;transform:none!important}
 body[data-card] .rv,body[data-card] .rv:not(.in){opacity:1!important;transform:none!important;filter:none!important;translate:none!important;scale:none!important;rotate:none!important}
 section{content-visibility:auto;contain-intrinsic-size:auto 700px}
 body[data-card] section{content-visibility:visible}
+/* sections that are off screen stop animating (set by the engine) */
+.idle,.idle *,.idle *::before,.idle *::after{animation-play-state:paused!important}

@@ -179,12 +179,26 @@ function watchFit(box) { fit(box); if (ro) ro.observe(box); }
 if (!ro) addEventListener('resize', () => $$('.fit, .shot').forEach(fit));
 
 /* ---------- lazy-load card previews ---------- */
+/* previews load one at a time (never all at once while scrolling) and unload when far away */
+const loadQ = []; let loading = false;
+function nextLoad() {
+  if (loading) return;
+  const f = loadQ.shift(); if (!f) return;
+  if (f.getAttribute('src') === f.dataset.src) return nextLoad();
+  loading = true;
+  const done = () => { clearTimeout(t); f.removeEventListener('load', done); setTimeout(() => { loading = false; nextLoad(); }, 120); };
+  const t = setTimeout(done, 1500);
+  f.addEventListener('load', done); f.src = f.dataset.src;
+}
 const lazy = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
   const f = e.target.querySelector('iframe');
   if (!f) return;
-  if (e.isIntersecting) { if (f.getAttribute('src') !== f.dataset.src) f.src = f.dataset.src; }   // load when near the screen
-  else if (f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') f.src = 'about:blank';                        // unload when far away: frees memory on phones
-}), { rootMargin: '500px' }) : null;
+  if (e.isIntersecting) { if (f.getAttribute('src') !== f.dataset.src && !loadQ.includes(f)) { loadQ.push(f); nextLoad(); } }
+  else {
+    const i = loadQ.indexOf(f); if (i > -1) loadQ.splice(i, 1);                     // scrolled past before it loaded: skip it
+    if (f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') f.src = 'about:blank';   // free memory
+  }
+}), { rootMargin: '150px' }) : null;
 
 /* ---------- state ---------- */
 const state = { style: 'All', hideDrafts: SETTINGS.hideDraftsByDefault };
@@ -216,6 +230,8 @@ function cardHtml(t) {
       ${t.badge ? `<span class="badge ${badgeCls}">${esc(t.badge)}</span>` : ''}
       ${t.noPreview
         ? '<div class="ph"><span aria-hidden="true">▶</span><b>Tap to preview</b><small>Opens in a phone</small></div>'
+        : !/^t\d\d-/.test(t.folder)
+        ? `<img class="thumb" src="assets/thumbs/${esc(t.folder)}.jpg" alt="${esc(t.title)} preview" loading="lazy" width="390" height="844">`
         : `<div class="zoom"><iframe data-src="${esc(tplUrl(t))}?card=1" title="${esc(t.title)} preview" tabindex="-1" aria-hidden="true"></iframe></div>`}
       <span class="view">Preview</span>
     </div>

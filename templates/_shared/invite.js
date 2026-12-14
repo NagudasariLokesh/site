@@ -280,6 +280,12 @@
     rv.forEach(el => io.observe(el));
   } else rv.forEach(el => el.classList.add('in'));
 
+  /* pause the endless animations of any section that is off screen */
+  if ('IntersectionObserver' in window && !card) {
+    const idle = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)), { rootMargin: '120px' });
+    $$('header.hero, main > section, section, footer').forEach(el => idle.observe(el));
+  }
+
   /* ---------- countdown ---------- */
   const cdEls = { Days: $('[data-u=Days]'), Hours: $('[data-u=Hours]'), Minutes: $('[data-u=Minutes]'), Seconds: $('[data-u=Seconds]') };
   function tick() {
@@ -334,10 +340,11 @@
   if (introEl) introEl.addEventListener('click', e => { if (e.target.closest('button, .env, .tap') || B.dataset.intro === 'doors' || B.dataset.intro === 'curtain') openIntro(); });
 
   /* ---------- scroll: parallax layers + speed of the falling flowers ---------- */
-  let vel = 0, lastY = scrollY, pend = false;
+  let vel = 0, lastY = scrollY, pend = false, lastSy = -1;
+  const pxEls = $$('.hero, .sheet');            // --sy only on these (setting it on <body> restyled the whole page on every scroll)
   if (!reduce && !card) addEventListener('scroll', () => {
     vel += Math.abs(scrollY - lastY); lastY = scrollY;
-    if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; B.style.setProperty('--sy', Math.min(scrollY, 1200)); }); }
+    if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; const y = Math.min(scrollY, 1200); if (y === lastSy) return; lastSy = y; pxEls.forEach(el => el.style.setProperty('--sy', y)); }); }
   }, { passive: true });
 
   /* ---------- falling / floating effects ---------- */
