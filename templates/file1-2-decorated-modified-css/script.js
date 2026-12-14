@@ -1,11 +1,12 @@
 'use strict';
+if(/[?&]card=1/.test(location.search)){HTMLMediaElement.prototype.play=function(){return Promise.resolve()};addEventListener('load',function(){setTimeout(function(){var i=document.getElementById('intro');if(i)i.click()},500)})}
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- config ---------- */
-// Sumuhurtham: early hours of Sunday 13 Dec 2026 (Saturday night), 4 AM IST
-const WEDDING_TIME = new Date('2026-12-13T04:00:00+05:30').getTime();
+// Sumuhurtham: early hours of Sunday 12 Dec 2027 (Saturday night), 4 AM IST
+const WEDDING_TIME = new Date('2027-12-12T04:00:00+05:30').getTime();
 const SONG_SRC = 'assets/song.mp3';
 const SONG_VOLUME = 0.7;
 

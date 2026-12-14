@@ -2,16 +2,16 @@
 const W = {
   bride: 'Bhanu', groom: 'Karthik',
   hashtag: '#BhanuWedsKarthik',
-  dateLabel: 'December 6th, 2026',
-  muhurthamISO: '2026-12-06T10:35:00+05:30',
+  dateLabel: 'December 5th, 2027',
+  muhurthamISO: '2027-12-05T10:35:00+05:30',
   venueName: 'Sri Seetha Rama Kalyana Mandapam',
   venueAddress: 'Malakpet, Hyderabad, Telangana 500062',
   mapsQuery: 'Sri Kalyana Mandapam Malakpet Hyderabad',
 };
 const EVENT = {
   id: 'muhurtham', title: 'Muhurtham',
-  startISO: '2026-12-06T10:35:00+05:30',
-  endISO: '2026-12-06T12:30:00+05:30',
+  startISO: '2027-12-05T10:35:00+05:30',
+  endISO: '2027-12-05T12:30:00+05:30',
   note: 'The sacred ceremony — please be seated by 10:00 AM.',
 };
 

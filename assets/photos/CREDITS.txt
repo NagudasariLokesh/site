@@ -1,0 +1,54 @@
+Sample photos used in the invitation templates, from Wikimedia Commons.
+They are placeholders: replace them with the couple's own photos.
+Each photo is used under its own licence (CC0 / CC BY / CC BY-SA); author and source are listed below.
+
+file | title | author | licence | source
+p00.jpg | Beautiful Bride (62215285).jpeg | Anjan Roy | CC BY 3.0 | https://commons.wikimedia.org/wiki/File%3ABeautiful_Bride_%2862215285%29.jpeg
+p03.jpg | Bride with Indian bridal jewellery IMG 3584.jpg | Sumita Roy Dutta | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ABride_with_Indian_bridal_jewellery_IMG_3584.jpg
+p04.jpg | Happy bride with Indian bridal jewellery IMG 3589.jpg | Sumita Roy Dutta | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHappy_bride_with_Indian_bridal_jewellery_IMG_3589.jpg
+p05.jpg | Happy bride with Indian bridal jewellery IMG 3597.jpg | Sumita Roy Dutta | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHappy_bride_with_Indian_bridal_jewellery_IMG_3597.jpg
+p07.jpg | Hindu Bride.JPG | Rangilo Gujarati | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3AHindu_Bride.JPG
+p08.jpg | Hindu Bride, Ahmedabad, Gujarat.jpg | Yann (talk) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHindu_Bride%2C_Ahmedabad%2C_Gujarat.jpg
+p01.jpg | Bride by prakhar.jpg | Prakhar Amba from Grenoble, France | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3ABride_by_prakhar.jpg
+p13.jpg | Bride 20071025 107.jpg | Michael Scalet | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File%3ABride_20071025_107.jpg
+p18.jpg | A hindu Bridegroom.jpg | Brandvenkatr | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3AA_hindu_Bridegroom.jpg
+p19.jpg | Hindu Bridegroom, Ahmedabad, Gujarat.jpg | Yann (talk) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHindu_Bridegroom%2C_Ahmedabad%2C_Gujarat.jpg
+p20.jpg | Assam, India Groom (14135971).jpg | Steve Evans from Citizen of the World | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AAssam%2C_India_Groom_%2814135971%29.jpg
+p58.jpg | Happiest moment on wedding day.jpg | AmanAgrahari01 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHappiest_moment_on_wedding_day.jpg
+p21.jpg | A Bengali Hindu Couple newly Married..JPG | Deeporaj | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3AA_Bengali_Hindu_Couple_newly_Married..JPG
+p47.jpg | Hindu Jaimala.jpg | Kpyasi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHindu_Jaimala.jpg
+p46.jpg | Exchange of Garlands IMG 3901 1.jpg | Sumita Roy Dutta | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AExchange_of_Garlands_IMG_3901_1.jpg
+p31.jpg | Haldiii.jpg | Adityapp123 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHaldiii.jpg
+p10.jpg | HinduBrideIndia.jpg | Tejal Patel | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AHinduBrideIndia.jpg
+p44.jpg | Engagement ring of groom.jpg | Anjalimhr | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AEngagement_ring_of_groom.jpg
+p42.jpg | A couple is exchanging wedding rings.jpg | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AA_couple_is_exchanging_wedding_rings.jpg
+p45.jpg | Bride holds wedding bands (Unsplash).jpg | Petr Ovralov petrov | CC0 | https://commons.wikimedia.org/wiki/File%3ABride_holds_wedding_bands_%28Unsplash%29.jpg
+p43.jpg | Groom touching wedding band (Unsplash).jpg | Sweet Ice Cream Photography sweeticecreamphotography | CC0 | https://commons.wikimedia.org/wiki/File%3AGroom_touching_wedding_band_%28Unsplash%29.jpg
+p32.jpg | Haldi - wedding ceremony.jpg | Krishnakant | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHaldi_-_wedding_ceremony.jpg
+p28.jpg | Haldi Rasm at Indian Wedding.jpg | Yugaljoshi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHaldi_Rasm_at_Indian_Wedding.jpg
+p30.jpg | Haldi.rasm.jpg | Aditya thaokar | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3AHaldi.rasm.jpg
+p29.jpg | Haldi rasm.jpg | Aditya thaokar | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3AHaldi_rasm.jpg
+p37.jpg | Bridal mehndi (henna) is a central wedding tradition 12.jpg | Goutam1962 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ABridal_mehndi_%28henna%29_is_a_central_wedding_tradition_12.jpg
+p35.jpg | Bridal mehndi (henna) is a central wedding tradition 04.jpg | Goutam1962 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ABridal_mehndi_%28henna%29_is_a_central_wedding_tradition_04.jpg
+p38.jpg | Application of mehendi (henna) design on hand in India.jpg | The open draft | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AApplication_of_mehendi_%28henna%29_design_on_hand_in_India.jpg
+p36.jpg | Bridal mehndi (henna) is a central wedding tradition 08.jpg | Goutam1962 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ABridal_mehndi_%28henna%29_is_a_central_wedding_tradition_08.jpg
+p60.jpg | All grown up and married!.jpg | Marian | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File%3AAll_grown_up_and_married%21.jpg
+p50.jpg | Beating drum in a marriage.JPG | Bhaskaranaidu | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3ABeating_drum_in_a_marriage.JPG
+p62.jpg | Bharat Natyam dance performance.jpg | Dance Photographer - Brendan Lally | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3ABharat_Natyam_dance_performance.jpg
+p64.jpg | A wedding procession with the bridegroom on a horse, Pushkar, Rajasthan.jpg | https://www.flickr.com/photos/pnglife/ | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File%3AA_wedding_procession_with_the_bridegroom_on_a_horse%2C_Pushkar%2C_Rajasthan.jpg
+p41.jpg | Henna tattoo (Mehndi) at a wedding in India 03.jpg | Kritzolina | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHenna_tattoo_%28Mehndi%29_at_a_wedding_in_India_03.jpg
+p53.jpg | Diya at a wedding in Tamil Nadu 02.jpg | Kritzolina | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ADiya_at_a_wedding_in_Tamil_Nadu_02.jpg
+p49.jpg | Kalash pujan.jpg | Jean-Pierre Dalbéra | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AKalash_pujan.jpg
+p23.jpg | Couple blessed.JPG | Karthik Murugan | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3ACouple_blessed.JPG
+p48.jpg | Kalash puja in weddings.jpg | Kashish1711 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AKalash_puja_in_weddings.jpg
+p61.jpg | A fancy Indian wedding taking place in Puducherry, Tamil Nadu, India.jpg | Matthew T Rader | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AA_fancy_Indian_wedding_taking_place_in_Puducherry%2C_Tamil_Nadu%2C_India.jpg
+p57.jpg | Electrical lighting .jpg | Redy89 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AElectrical_lighting_.jpg
+p56.jpg | Decorated entrance to wedding festivities. Sarahan, India.jpg | John Hill | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ADecorated_entrance_to_wedding_festivities._Sarahan%2C_India.jpg
+p55.jpg | Flowers for a wedding.JPG | Christina Kundu | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3AFlowers_for_a_wedding.JPG
+p52.jpg | Diya at a wedding in Tamil Nadu 01.jpg | Kritzolina | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3ADiya_at_a_wedding_in_Tamil_Nadu_01.jpg
+p51.jpg | Aarathi.jpg | A.D.Balasubramaniyan | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File%3AAarathi.jpg
+p16.jpg | Hindu Bride from bihar.jpg | Delhi bird | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File%3AHindu_Bride_from_bihar.jpg
+p54.jpg | Flower-bed-indian-wedding.jpg | Alicia Nijdam | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AFlower-bed-indian-wedding.jpg
+p70.jpg | Punjabi wedding Groom.jpg | Jagpreetbatth | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Punjabi_wedding_Groom.jpg
+p71.jpg | Indian Bride on wedding day 5.jpg | AmanAgrahari01 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Indian_Bride_on_wedding_day_5.jpg
+p72.jpg | Bride and Groom During Pair Pujan Rasam.jpg | The open draft | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bride_and_Groom_During_Pair_Pujan_Rasam.jpg

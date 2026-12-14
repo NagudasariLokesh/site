@@ -1,3 +1,4 @@
+if(/[?&]card=1/.test(location.search)){HTMLMediaElement.prototype.play=function(){return Promise.resolve()};addEventListener('load',function(){setTimeout(function(){var i=document.getElementById('intro');if(i)i.click()},500)})}
 /* ==========================================================
    Durga Prasad & Vireesha — wedding invitation behaviour
    ========================================================== */
@@ -8,7 +9,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- config ---------- */
-const WEDDING_TIME = new Date('2026-12-13T04:00:00+05:30').getTime(); // Sumuhurtham (early hours of Sunday, IST)
+const WEDDING_TIME = new Date('2027-12-12T04:00:00+05:30').getTime(); // Sumuhurtham (early hours of Sunday, IST)
 const SONG_SRC = 'assets/song.mp3';
 const SONG_VOLUME = 0.7;
 
@@ -218,7 +219,7 @@ intro.focus({ preventScroll: true });
     done = true;
     cv.classList.add('done');
     holder.classList.add('revealed');
-    note.textContent = 'See you on 12 December';
+    note.textContent = 'See you on 11 December';
     if (btn) btn.hidden = true;
     confetti(holder, 36);
   }

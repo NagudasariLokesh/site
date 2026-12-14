@@ -1,3 +1,4 @@
+if(/[?&]card=1/.test(location.search)){HTMLMediaElement.prototype.play=function(){return Promise.resolve()};addEventListener('load',function(){setTimeout(function(){var i=document.getElementById('intro');if(i)i.click()},500)})}
 window.__go=()=>document.body.classList.add('go');
 // ---- procedural botanical illustration (canvas, seeded) ----
 const FL=(function(){
@@ -100,12 +101,12 @@ x.globalCompositeOperation='destination-out'}paint();if(document.fonts&&document
 let down=false,n=0,done=false;x.globalCompositeOperation='destination-out';
 function pos(e){const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*W/r.width,(t.clientY-r.top)*H/r.height]}
 function sc(e){if(!down||done)return;e.preventDefault();if(n==0){window.__scratched=1;cv.parentElement.classList.add('hot')}const[a,b]=pos(e);x.beginPath();x.arc(a,b,17,0,7);x.fill();if(++n%12==0)chk()}
-function chk(){const d=x.getImageData(0,0,W,H).data;let c=0;for(let i=3;i<d.length;i+=64)if(d[i]<20)c++;if(c/(d.length/64)>.5){done=true;cv.classList.add('done');const sc=cv.parentElement;sc.classList.add('revealed');window.__burst(sc,34,['#c9a96a','#a9b8a2','#f3e2b5','#fffaf2'],'cf');document.getElementById('scn').textContent='See you on 12 December'}}
+function chk(){const d=x.getImageData(0,0,W,H).data;let c=0;for(let i=3;i<d.length;i+=64)if(d[i]<20)c++;if(c/(d.length/64)>.5){done=true;cv.classList.add('done');const sc=cv.parentElement;sc.classList.add('revealed');window.__burst(sc,34,['#c9a96a','#a9b8a2','#f3e2b5','#fffaf2'],'cf');document.getElementById('scn').textContent='See you on 11 December'}}
 cv.addEventListener('mousedown',e=>{down=true;sc(e)});addEventListener('mouseup',()=>down=false);cv.addEventListener('mousemove',sc);
 cv.addEventListener('touchstart',e=>{down=true;sc(e)},{passive:false});cv.addEventListener('touchmove',sc,{passive:false});cv.addEventListener('touchend',()=>down=false);
 window.__autoScratch=()=>{x.fillRect(0,0,W,H);chk()}})();
 // countdown
-(function(){const T=new Date('2026-12-13T04:00:00+05:30').getTime();function u(){let s=Math.max(0,Math.floor((T-Date.now())/1000));const p=n=>String(n).padStart(2,'0');
+(function(){const T=new Date('2027-12-12T04:00:00+05:30').getTime();function u(){let s=Math.max(0,Math.floor((T-Date.now())/1000));const p=n=>String(n).padStart(2,'0');
 [['d',Math.floor(s/86400)],['h',Math.floor(s%86400/3600)],['m',Math.floor(s%3600/60)],['s',s%60]].forEach(([k,v])=>{const el=document.getElementById(k),t=p(v);if(el.textContent!==t){el.textContent=t;el.classList.remove('tick');void el.offsetWidth;if(el.dataset.i)el.classList.add('tick');el.dataset.i=1}});if(!s)document.getElementById('cdn').textContent='The celebration has begun \u2726'}u();setInterval(u,1000)})();
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll(".reveal").forEach(el=>io.observe(el));

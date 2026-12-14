@@ -15,7 +15,7 @@ svg use{pointer-events:none}
 .script{font-family:var(--script);font-weight:400}
 .te{font-family:var(--tel);color:var(--gold);font-size:.95rem;letter-spacing:.04em}
 .te.dark{color:var(--red)}
-.eyebrow{font-family:var(--head);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{font-family:var(--head);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 .eyebrow.dark{color:var(--red)}
 .title{font-family:var(--head);font-weight:600;font-size:clamp(1.6rem,6vw,2.4rem);color:var(--maroon);letter-spacing:.06em;margin:.3em 0 .2em}
 .title.light{color:var(--cream)}
@@ -67,7 +67,7 @@ section,footer{position:relative;padding:4.5rem 0;text-align:center;overflow:hid
 .names span,.names em{display:block}
 .names em{font-size:.55em;color:var(--cream);font-style:normal}
 .intro-inner .date{font-family:var(--head);letter-spacing:.3em;margin:.8rem 0 1.4rem}
-.hint{display:inline-block;font-family:var(--head);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;padding:.7em 1.6em;border:1px solid var(--gold);border-radius:40px;color:var(--gold);animation:pulse 1.8s ease-in-out infinite}
+.hint{display:inline-block;font-family:var(--head);font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding:.7em 1.6em;border:1px solid var(--gold);border-radius:40px;color:var(--gold);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{background:#e3bd6322;transform:scale(1.05)}}
 
 /* ================= HERO ================= */
@@ -107,7 +107,7 @@ section,footer{position:relative;padding:4.5rem 0;text-align:center;overflow:hid
 .cd{display:flex;justify-content:center;gap:clamp(.5rem,2.5vw,1.2rem);margin:1rem 0 1.6rem}
 .cd div{width:clamp(66px,20vw,100px);padding:.8rem 0 .6rem;background:var(--maroon);color:var(--gold);border:2px solid var(--gold);border-radius:50% 50% 10px 10px / 38% 38% 10px 10px;box-shadow:0 8px 18px #5a0c1844}
 .cd b{display:block;font-family:var(--head);font-size:clamp(1.4rem,6.5vw,2.1rem);font-weight:700}
-.cd span{font-family:var(--head);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.cd span{font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
 .muh{font-style:italic;font-size:1.15rem;color:var(--maroon)}
 
 /* ================= EVENTS ================= */
@@ -116,12 +116,12 @@ section,footer{position:relative;padding:4.5rem 0;text-align:center;overflow:hid
 .ev.main{order:-1;background:linear-gradient(#6b101f,#4a0a12)}
 .badge{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);min-width:104px;padding:.35rem .9rem;background:var(--gold);color:var(--maroon);border-radius:40px;line-height:1.1;box-shadow:0 4px 10px #0007}
 .badge b{font-family:var(--head);font-size:1.5rem;display:block}
-.badge span{font-family:var(--head);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+.badge span{font-family:var(--head);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .ev h3{font-family:var(--head);font-size:1.5rem;letter-spacing:.08em;color:var(--gold);margin-top:.3rem}
 .when{font-style:italic;font-size:1.2rem;margin:.2rem 0 .6rem}
 .where b{color:var(--gold)}
 .btns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.1rem}
-.btn{font-family:var(--head);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--gold);padding:.8em 1.4em;border:1px solid var(--gold);border-radius:40px;transition:.25s}
+.btn{font-family:var(--head);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--gold);padding:.8em 1.4em;border:1px solid var(--gold);border-radius:40px;transition:.25s}
 .btn.fill{background:var(--gold);color:var(--maroon)}
 .btn:hover,.btn:focus-visible{background:var(--cream);color:var(--maroon);outline:none}
 
