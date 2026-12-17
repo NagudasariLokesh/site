@@ -1,5 +1,6 @@
 /* MS Albums Photography — template gallery */
 :root{
+  color-scheme:only light;
   --maroon:#4a0a14; --maroon2:#2a0a10; --red:#8a1424;
   --gold:#e3bd63; --gold2:#b8872a; --cream:#fff5dc; --paper:#fbf1d8; --ink:#3a0f16;
   --head:'Cinzel',serif; --serif:'Cormorant Garamond',Georgia,serif; --script:'Great Vibes',cursive; --tel:'Noto Serif Telugu',serif;
@@ -306,33 +307,6 @@ footer{text-align:center;padding:2.6rem 1rem 7rem;background:var(--maroon2);colo
   .hero>.hero-bg,.hero-phone{transform:none!important}
   .card:hover .zoom{transform:none}
 }
-
-/* ---------- dark theme (toggle in the header) ---------- */
-[data-theme="dark"]{--paper:#1a0a0e;--ink:#f1e3c0;--card:#2a1319;--h-a:var(--cream);--h-b:var(--gold)}
-[data-theme="dark"] .templates,[data-theme="dark"] .packages,[data-theme="dark"] .order,[data-theme="dark"] .about{background:
-  radial-gradient(circle at 15% 0,#3a1219 0,transparent 55%),
-  repeating-linear-gradient(45deg,#0000 0 22px,#e3bd6310 22px 23px),var(--paper)}
-[data-theme="dark"] .included,[data-theme="dark"] .how,[data-theme="dark"] .faq{background:
-  radial-gradient(circle at 50% 0,#5a0f1c 0,transparent 65%),
-  repeating-linear-gradient(45deg,#0000 0 22px,#e3bd630d 22px 23px),#1f0a10}
-[data-theme="dark"] .eyebrow.dark,[data-theme="dark"] .rule.dark{color:var(--gold)}
-[data-theme="dark"] .btn.dark{color:var(--gold);border-color:var(--gold)}
-[data-theme="dark"] .btn.dark.fill{background:var(--gold);color:var(--maroon2)}
-[data-theme="dark"] .btn.dark:hover{background:var(--cream);color:var(--maroon2);border-color:var(--cream)}
-[data-theme="dark"] .btn.dark[disabled]:hover{background:var(--gold)}
-[data-theme="dark"] .chip,[data-theme="dark"] .form label,[data-theme="dark"] .info h3,[data-theme="dark"] .pkg h3,
-[data-theme="dark"] .modal-info h3,[data-theme="dark"] .modal-x,[data-theme="dark"] .m-nav button{color:var(--gold)}
-[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--gold);color:var(--maroon2);border-color:var(--gold)}
-[data-theme="dark"] .m-nav button:hover{background:var(--gold);color:var(--maroon2)}
-[data-theme="dark"] .info .style,[data-theme="dark"] .m-tags,[data-theme="dark"] .price small{color:var(--gold)}
-[data-theme="dark"] .price{color:var(--cream)}
-[data-theme="dark"] .pkg:not(.popular){color:var(--cream)}
-[data-theme="dark"] .form input,[data-theme="dark"] .form select,[data-theme="dark"] .form textarea{background:#1a0a0e;color:var(--cream)}
-[data-theme="dark"] .about-box .mark{color:var(--gold);border-color:var(--gold)}
-[data-theme="dark"] .switch .track{background:#e3bd6355}
-[data-theme="dark"] .switch input:checked+.track{background:var(--gold)}
-[data-theme="dark"] .note{color:#ff9d8f}
-[data-theme="dark"] .m-warn{background:#c0392b33}
 
 /* ---------- placeholder when a design cannot be previewed ---------- */
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;padding:1.2rem;text-align:center;color:var(--cream);

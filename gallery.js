@@ -18,7 +18,6 @@ const STUDIO = {
    SETTINGS
    ========================================================== */
 const SETTINGS = {
-  heroTemplate: 'template-4',    // folder shown inside the phone at the top of the page
   hideDraftsByDefault: false     // true = start with drafts/duplicates hidden
 };
 
@@ -178,30 +177,39 @@ const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e =>
 function watchFit(box) { fit(box); if (ro) ro.observe(box); }
 if (!ro) addEventListener('resize', () => $$('.fit, .shot').forEach(fit));
 
+/* load a preview WITHOUT adding a browser history entry, so Back leaves the page
+   instead of stepping back through previews (setting iframe.src would add one) */
+function showIn(f, url) {
+  f.dataset.now = url;
+  if (f.contentWindow) f.contentWindow.location.replace(new URL(url, location.href).href);
+}
+
 /* ---------- lazy-load card previews ---------- */
 /* previews load one at a time (never all at once while scrolling) and unload when far away */
 const loadQ = []; let loading = false;
 function nextLoad() {
   if (loading) return;
   const f = loadQ.shift(); if (!f) return;
-  if (f.getAttribute('src') === f.dataset.src) return nextLoad();
+  if (f.dataset.now === f.dataset.src) return nextLoad();
   loading = true;
   const done = () => { clearTimeout(t); f.removeEventListener('load', done); setTimeout(() => { loading = false; nextLoad(); }, 120); };
   const t = setTimeout(done, 1500);
-  f.addEventListener('load', done); f.src = f.dataset.src;
+  f.addEventListener('load', done); showIn(f, f.dataset.src);
 }
 const lazy = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
   const f = e.target.querySelector('iframe');
   if (!f) return;
-  if (e.isIntersecting) { if (f.getAttribute('src') !== f.dataset.src && !loadQ.includes(f)) { loadQ.push(f); nextLoad(); } }
+  if (e.isIntersecting) { if (f.dataset.now !== f.dataset.src && !loadQ.includes(f)) { loadQ.push(f); nextLoad(); } }
   else {
     const i = loadQ.indexOf(f); if (i > -1) loadQ.splice(i, 1);                     // scrolled past before it loaded: skip it
-    if (f.getAttribute('src') && f.getAttribute('src') !== 'about:blank') f.src = 'about:blank';   // free memory
+    if (f.dataset.now && f.dataset.now !== 'about:blank') showIn(f, 'about:blank');   // free memory
   }
 }), { rootMargin: '150px' }) : null;
 
 /* ---------- state ---------- */
-const state = { style: 'All', hideDrafts: SETTINGS.hideDraftsByDefault };
+const params = new URLSearchParams(location.search);
+const wanted = params.get('style');
+const state = { style: TEMPLATES.some(t => t.style === wanted) ? wanted : 'All', hideDrafts: SETTINGS.hideDraftsByDefault };
 let visible = [];
 
 function filtered() {
@@ -211,6 +219,7 @@ function filtered() {
 /* ---------- chips ---------- */
 function buildChips() {
   const wrap = $('#chips');
+  if (!wrap) return;
   const styles = ['All', ...new Set(TEMPLATES.map(t => t.style))];
   wrap.innerHTML = styles.map(s => `<button type="button" class="chip" data-style="${esc(s)}" aria-pressed="${s === state.style}">${esc(s)}</button>`).join('');
   wrap.addEventListener('click', e => {
@@ -249,36 +258,46 @@ function cardHtml(t) {
 
 function renderGrid() {
   const grid = $('#grid');
+  if (!grid) return;
   visible = filtered();
   grid.innerHTML = visible.map(cardHtml).join('');
-  $$('.shot', grid).forEach(box => { watchFit(box); if (lazy) lazy.observe(box); else { const f = $('iframe', box); if (f) f.src = f.dataset.src; } });
+  $$('.shot', grid).forEach(box => { watchFit(box); if (lazy) lazy.observe(box); else { const f = $('iframe', box); if (f) showIn(f, f.dataset.src); } });
   $('#empty').hidden = visible.length > 0;
   const drafts = TEMPLATES.filter(t => !isLive(t)).length;
   $('#resultCount').textContent = `Showing ${visible.length} of ${TEMPLATES.length} designs` + (drafts && !state.hideDrafts ? ` · ${drafts} marked as draft or duplicate` : '');
 }
 
-$('#grid').addEventListener('click', e => {
+const grid = $('#grid');
+if (grid) grid.addEventListener('click', e => {
   const open = e.target.closest('[data-open]');
   if (open) { openModal(open.dataset.open); return; }
   const pick = e.target.closest('[data-pick]');
   if (pick && !pick.disabled) pickTemplate(pick.dataset.pick);
 });
-$('#grid').addEventListener('keydown', e => {
+if (grid) grid.addEventListener('keydown', e => {
   const shot = e.target.closest('.shot');
   if (shot && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(shot.dataset.open); }
 });
 
 /* ---------- order form: choose a design ---------- */
 const fTemplate = $('#fTemplate');
-fTemplate.innerHTML = '<option value="">Not sure yet — suggest one for me</option>' +
+if (fTemplate) fTemplate.innerHTML = '<option value="">Not sure yet — suggest one for me</option>' +
   TEMPLATES.filter(isLive).map(t => `<option value="${esc(t.folder)}">${esc(t.title)}</option>`).join('');
 
 function pickTemplate(folder) {
+  if (!fTemplate) {                  // templates page: go to the order form on the home page
+    const url = 'index.html?design=' + encodeURIComponent(folder) + '#order';
+    if (history.state && history.state.preview) location.replace(url); else location.href = url;
+    return;
+  }
   closeModal();
   fTemplate.value = folder;
   $('#order').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   setTimeout(() => $('#fGroom').focus({ preventScroll: true }), reduceMotion ? 0 : 600);
 }
+
+/* arriving from the templates page with a design already chosen */
+if (fTemplate && TEMPLATES.some(t => t.folder === params.get('design') && isLive(t))) fTemplate.value = params.get('design');
 
 /* package buttons -> form */
 $$('[data-pkg]').forEach(a => a.addEventListener('click', () => { $('#fPackage').value = a.dataset.pkg; }));
@@ -290,7 +309,10 @@ let current = null, lastFocus = null;
 function openModal(folder, dir = 0) {
   const t = TEMPLATES.find(x => x.folder === folder); if (!t) return;
   current = t;
-  if (modal.hidden) { lastFocus = document.activeElement; music.suspend(); }
+  if (modal.hidden) {
+    lastFocus = document.activeElement; music.suspend();
+    history.pushState({ preview: true }, '');      // so Back / swipe-back closes the preview
+  }
   modal.classList.toggle('slide-l', false); modal.classList.toggle('slide-r', false);
   if (dir && !reduceMotion) { void modal.offsetWidth; modal.classList.add(dir > 0 ? 'slide-l' : 'slide-r'); }
   $('#mStyle').textContent = t.style;
@@ -307,18 +329,19 @@ function openModal(folder, dir = 0) {
   const list = visible.length ? visible : TEMPLATES;
   const i = Math.max(0, list.indexOf(t));
   $('#mPos').textContent = (i + 1) + ' / ' + list.length;
-  mFrame.src = tplUrl(t);
   modal.hidden = false;
+  showIn(mFrame, tplUrl(t));
   document.body.classList.add('noscroll');
   watchFit($('#mScreen'));
   requestAnimationFrame(() => fit($('#mScreen')));
   $('.modal-x', modal).focus();
 }
 
-function closeModal() {
-  if (modal.hidden) return;
+function closeModal(fromBack) {
+  if (!modal || modal.hidden) return;
+  showIn(mFrame, 'about:blank');     // stops the music inside the preview
   modal.hidden = true;
-  mFrame.removeAttribute('src');     // stops the music inside the preview
+  if (!fromBack && history.state && history.state.preview) history.back();   // drop the entry openModal added
   document.body.classList.remove('noscroll');
   modal.classList.toggle('zoomed', false); modal.classList.toggle('slide-l', false); modal.classList.toggle('slide-r', false);
   $('#mZoom').setAttribute('aria-pressed', 'false');
@@ -335,96 +358,113 @@ function step(dir) {
   openModal(next.folder, dir);
 }
 
-/* lightbox: zoom toggle + swipe between designs */
-$('#mZoom').addEventListener('click', e => {
-  const on = modal.classList.toggle('zoomed');
-  e.currentTarget.setAttribute('aria-pressed', on);
-});
-(function () {
-  const box = $('.modal-box', modal);
-  let x0 = 0, y0 = 0, t0 = 0, mx = null;
-  box.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
-  box.addEventListener('touchend', e => {
-    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 700) step(dx < 0 ? 1 : -1);
-  }, { passive: true });
-  /* mouse drag also works on the info panel */
-  box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.target.closest('button,a')) mx = e.clientX; });
-  box.addEventListener('pointerup', e => {
-    if (mx === null) return;
-    const dx = e.clientX - mx; mx = null;
-    if (Math.abs(dx) > 90) step(dx < 0 ? 1 : -1);
+if (modal) {
+  /* lightbox: zoom toggle + swipe between designs */
+  $('#mZoom').addEventListener('click', e => {
+    const on = modal.classList.toggle('zoomed');
+    e.currentTarget.setAttribute('aria-pressed', on);
   });
-})();
+  (function () {
+    const box = $('.modal-box', modal);
+    let x0 = 0, y0 = 0, t0 = 0, mx = null;
+    box.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive: true });
+    box.addEventListener('touchend', e => {
+      const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 700) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    /* mouse drag also works on the info panel */
+    box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.target.closest('button,a')) mx = e.clientX; });
+    box.addEventListener('pointerup', e => {
+      if (mx === null) return;
+      const dx = e.clientX - mx; mx = null;
+      if (Math.abs(dx) > 90) step(dx < 0 ? 1 : -1);
+    });
+  })();
 
-modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
-$('#mPrev').addEventListener('click', () => step(-1));
-$('#mNext').addEventListener('click', () => step(1));
-$('#mChoose').addEventListener('click', () => { if (current && isLive(current)) pickTemplate(current.folder); });
+  addEventListener('popstate', () => closeModal(true));
+  addEventListener('pageshow', e => { if (e.persisted) closeModal(true); });
+  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+  $('#mPrev').addEventListener('click', () => step(-1));
+  $('#mNext').addEventListener('click', () => step(1));
+  $('#mChoose').addEventListener('click', () => { if (current && isLive(current)) pickTemplate(current.folder); });
 
-document.addEventListener('keydown', e => {
-  if (modal.hidden) return;
-  if (e.key === 'Escape') closeModal();
-  else if (e.key === 'ArrowRight') step(1);
-  else if (e.key === 'ArrowLeft') step(-1);
-  else if (e.key === 'Tab') {                        // keep focus inside the dialog
-    const f = $$('button:not([disabled]), a[href]', modal).filter(el => el.offsetParent !== null);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-});
-
-/* ---------- order form: send on WhatsApp ---------- */
-const form = $('#orderForm'), formError = $('#formError'), formNote = $('#formNote');
-const today = new Date(); today.setHours(0, 0, 0, 0);
-$('#fDate').min = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-
-function niceDate(v) {
-  if (!v) return '';
-  const d = new Date(v + 'T00:00:00');
-  return isNaN(d) ? v : d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.addEventListener('keydown', e => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Tab') {                        // keep focus inside the dialog
+      const f = $$('button:not([disabled]), a[href]', modal).filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 }
 
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  formError.hidden = true; formNote.hidden = true;
-  const req = ['#fGroom', '#fBride', '#fName', '#fPhone'].map(s => $(s));
-  let bad = null;
-  req.forEach(el => { const empty = !el.value.trim(); el.classList.toggle('invalid', empty); if (empty && !bad) bad = el; });
-  const phone = $('#fPhone').value.replace(/\D/g, '');
-  if (!bad && phone.length < 10) { $('#fPhone').classList.add('invalid'); bad = $('#fPhone'); }
-  if (bad) {
-    formError.textContent = bad === $('#fPhone') && $('#fPhone').value.trim() ? 'Please enter a valid 10-digit phone number.' : 'Please fill the fields marked with *.';
-    formError.hidden = false; bad.focus(); return;
-  }
-  const t = TEMPLATES.find(x => x.folder === fTemplate.value);
-  const lines = [
-    `Hi ${STUDIO.name}, I would like a wedding invitation website.`, '',
-    `Design: ${t ? t.title + ' (' + t.folder + ')' : 'Not sure yet — please suggest'}`,
-    `Package: ${$('#fPackage').value}`,
-    `Groom: ${$('#fGroom').value.trim()}`,
-    `Bride: ${$('#fBride').value.trim()}`,
-    `Wedding date: ${niceDate($('#fDate').value) || 'To be confirmed'}`,
-    `Venue: ${$('#fVenue').value.trim() || 'To be confirmed'}`,
-    `My name: ${$('#fName').value.trim()}`,
-    `My phone: ${$('#fPhone').value.trim()}`
-  ];
-  const notes = $('#fNotes').value.trim();
-  if (notes) lines.push('', `Notes: ${notes}`);
-  const text = lines.join('\n');
+/* ---------- order form: send on WhatsApp ---------- */
+const form = $('#orderForm');
+if (form) {
+  const formError = $('#formError'), formNote = $('#formNote');
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  $('#fDate').min = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
-  if (STUDIO.whatsapp) {
-    window.open('https://wa.me/' + STUDIO.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    formNote.textContent = 'WhatsApp should have opened with your details. If it did not, copy this message and send it to us:\n\n' + text;
-  } else {
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {});
-    formNote.textContent = 'Our WhatsApp number is not set up yet. Your message is below — please copy it and send it to us:\n\n' + text;
+  function niceDate(v) {
+    if (!v) return '';
+    const d = new Date(v + 'T00:00:00');
+    return isNaN(d) ? v : d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
-  formNote.hidden = false;
-});
-$$('input,textarea', form).forEach(el => el.addEventListener('input', () => el.classList.remove('invalid')));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    formError.hidden = true; formNote.hidden = true;
+    const req = ['#fGroom', '#fBride', '#fName', '#fPhone'].map(s => $(s));
+    let bad = null;
+    req.forEach(el => { const empty = !el.value.trim(); el.classList.toggle('invalid', empty); if (empty && !bad) bad = el; });
+    const phone = $('#fPhone').value.replace(/\D/g, '');
+    if (!bad && phone.length < 10) { $('#fPhone').classList.add('invalid'); bad = $('#fPhone'); }
+    if (bad) {
+      formError.textContent = bad === $('#fPhone') && $('#fPhone').value.trim() ? 'Please enter a valid 10-digit phone number.' : 'Please fill the fields marked with *.';
+      formError.hidden = false; bad.focus(); return;
+    }
+    const t = TEMPLATES.find(x => x.folder === fTemplate.value);
+    const lines = [
+      `Hi ${STUDIO.name}, I would like a wedding invitation website.`, '',
+      `Design: ${t ? t.title + ' (' + t.folder + ')' : 'Not sure yet — please suggest'}`,
+      `Package: ${$('#fPackage').value}`,
+      `Groom: ${$('#fGroom').value.trim()}`,
+      `Bride: ${$('#fBride').value.trim()}`,
+      `Wedding date: ${niceDate($('#fDate').value) || 'To be confirmed'}`,
+      `Venue: ${$('#fVenue').value.trim() || 'To be confirmed'}`,
+      `My name: ${$('#fName').value.trim()}`,
+      `My phone: ${$('#fPhone').value.trim()}`
+    ];
+    const notes = $('#fNotes').value.trim();
+    if (notes) lines.push('', `Notes: ${notes}`);
+    const text = lines.join('\n');
+
+    if (STUDIO.whatsapp) {
+      window.open('https://wa.me/' + STUDIO.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      formNote.textContent = 'WhatsApp should have opened with your details. If it did not, copy this message and send it to us:\n\n' + text;
+    } else {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {});
+      formNote.textContent = 'Our WhatsApp number is not set up yet. Your message is below — please copy it and send it to us:\n\n' + text;
+    }
+    formNote.hidden = false;
+  });
+  $$('input,textarea', form).forEach(el => el.addEventListener('input', () => el.classList.remove('invalid')));
+}
+
+/* ---------- home: one tile per style, linking to the filtered templates page ---------- */
+const moods = $('#moods');
+if (moods) {
+  const ICONS = { 'Maroon & Gold': '🪔', 'Emerald & Gold': '🌿', 'Sage & Gold': '🌸', 'Cream & Maroon': '💍', 'Royal & Gold': '👑', 'Colourful': '🎉', 'Traditional': '🛕', 'Dark & Dramatic': '🎆', 'Nature & Boho': '🍃' };
+  moods.innerHTML = [...new Set(TEMPLATES.map(t => t.style))].map(s => {
+    const n = TEMPLATES.filter(t => t.style === s).length;
+    return `<a class="mood reveal" href="templates.html?style=${encodeURIComponent(s)}"><span aria-hidden="true">${ICONS[s] || '✦'}</span><b>${esc(s)}</b><small>${n} design${n > 1 ? 's' : ''}</small></a>`;
+  }).join('');
+}
 
 /* ---------- header: mobile menu + active link ---------- */
 const burger = $('#burger'), nav = $('#nav');
@@ -461,13 +501,10 @@ if ('IntersectionObserver' in window) {
   $$('.reveal').forEach(el => el.classList.add('in'));
 }
 
-/* ---------- hero phone ---------- */
-const heroT = TEMPLATES.find(t => t.folder === SETTINGS.heroTemplate) || TEMPLATES.find(isLive);
-if (heroT) { $('#heroFrame').src = tplUrl(heroT); watchFit($('#heroScreen')); }
-
 /* ---------- contact buttons / footer ---------- */
 const cb = $('#contactBtns');
 const addBtn = (label, href, fill) => {
+  if (!cb) return;                 // contact box is on the home page only
   const a = document.createElement('a');
   a.className = 'btn dark' + (fill ? ' fill' : '');
   a.textContent = label; a.href = href;
@@ -480,7 +517,7 @@ if (STUDIO.instagram) addBtn('Instagram', STUDIO.instagram);
 if (STUDIO.email) addBtn('Email', 'mailto:' + STUDIO.email);
 if (STUDIO.location) $('#footSub').textContent = STUDIO.location;
 $('#year').textContent = new Date().getFullYear();
-$('#statCount').textContent = TEMPLATES.length;
+if ($('#statCount')) $('#statCount').textContent = TEMPLATES.length;
 
 /* floating WhatsApp + call buttons */
 if (STUDIO.whatsapp || STUDIO.phone) {
@@ -489,17 +526,6 @@ if (STUDIO.whatsapp || STUDIO.phone) {
   if (STUDIO.phone) call.href = 'tel:' + STUDIO.phone.replace(/\s/g, ''); else call.hidden = true;
   $('#floatContact').hidden = false;
 }
-
-/* ---------- dark / light theme ---------- */
-const themeBtn = $('#themeBtn');
-function applyTheme(t, save) {
-  document.documentElement.setAttribute('data-theme', t);
-  themeBtn.textContent = t === 'dark' ? '☀' : '☾';
-  themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
-}
-applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
-themeBtn.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true));
 
 /* ---------- background music (starts only when the visitor taps the button) ---------- */
 const MUSIC_SRC = 'assets/music.mp3';
