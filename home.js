@@ -187,37 +187,45 @@
     $('#contactBtns').appendChild(a);
   });
 
-  /* ---------- decoration (all of it skipped for visitors who asked for less motion) ---------- */
+  /* ---------- motion (all of it skipped for visitors who asked for less motion) ---------- */
   const small = matchMedia('(max-width: 700px)').matches;
-
-  /* marigold garland hanging along the top of the hero: strings of flowers that sway */
-  const garland = $('#garland');
-  function hang() {
-    const w = garland.clientWidth, gap = small ? 46 : 62, n = Math.ceil(w / gap) + 1;
-    const BEADS = ['#e8873a', '#f0a83a', '#f6c85a', '#e8873a'];
-    let g = '';
-    for (let i = 0; i < n; i++) {
-      const x = i * gap + gap / 2, drop = 38 + ((i * 37) % 5) * 14, beads = Math.floor(drop / 13);
-      let b = `<line x1="${x}" y1="0" x2="${x}" y2="${drop}" stroke="#b8862b" stroke-width="1"/>`;
-      for (let k = 0; k < beads; k++) b += `<circle cx="${x}" cy="${10 + k * 13}" r="${k % 2 ? 5 : 6}" fill="${BEADS[(i + k) % 4]}"/>`;
-      b += `<path d="M${x} ${drop} q-8 10 0 20 q8 -10 0 -20z" fill="#2f7a4d"/>`;     // a mango leaf at the tip
-      g += `<g class="sw" style="animation-delay:${-((i * 0.53) % 4).toFixed(2)}s;animation-duration:${(3.6 + (i % 4) * .5).toFixed(1)}s">${b}</g>`;
-    }
-    garland.innerHTML = `<svg viewBox="0 0 ${w} 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 2 H${w}" stroke="#b8862b" stroke-width="3"/>${g}</svg>`;
-  }
-  hang();
-  let hangTimer = 0;
-  addEventListener('resize', () => { clearTimeout(hangTimer); hangTimer = setTimeout(hang, 200); });
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (!still) {
-    /* petals and gold sparkles on a canvas; only runs while its section is on screen */
-    const PETALS = ['#f0a83a', '#e8873a', '#f6c85a', '#d9546a', '#f2b8c0'];
+    /* headings: each word rises out of a mask. Text nodes are split; inline elements (the script word) stay whole. */
+    const split = el => {
+      let n = 0;
+      const wrap = node => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'), i = document.createElement('i');
+            w.className = 'w'; i.style.setProperty('--d', n++); i.textContent = part; w.appendChild(i); frag.appendChild(w);
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1) {
+          const w = document.createElement('span'), i = document.createElement('i');
+          w.className = 'w'; i.style.setProperty('--d', n++);
+          node.replaceWith(w); i.appendChild(node); w.appendChild(i);
+        }
+      };
+      [...el.childNodes].forEach(wrap);
+    };
+    const h1 = $('.hero h1');
+    split(h1);
+    $$('.head h2').forEach(split);
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => h1.classList.add('split-in'), 80));
+
+    /* a few petals and gold specks drift through the hero and the envelope section */
+    const PETALS = ['#c9923a', '#a8802f', '#d9546a', '#6a1a2c'];
     const rnd = (a, b) => a + Math.random() * (b - a);
-    function particles(section, petalCount, sparkCount) {
+    function particles(section, petalCount, sparkCount, sparkColor) {
       const cv = $('canvas.fx', section), ctx = cv.getContext('2d');
       let W = 0, H = 0, last = 0, raf = 0, on = false, petals = [], sparks = [];
-      const newPetal = top => ({ x: rnd(0, W), y: top ? -20 : rnd(0, H), s: rnd(6, 12), vy: rnd(22, 44), sw: rnd(14, 38), ph: rnd(0, 6.28), sp: rnd(.6, 1.4), r: rnd(0, 6.28), vr: rnd(-1.2, 1.2), c: PETALS[(Math.random() * PETALS.length) | 0], a: rnd(.5, .85) });
-      const newSpark = () => ({ x: rnd(0, W), y: rnd(0, H), s: rnd(2, 5), ph: rnd(0, 6.28), sp: rnd(.8, 2.2), vy: rnd(-4, -12) });
+      const newPetal = top => ({ x: rnd(0, W), y: top ? -20 : rnd(0, H), s: rnd(5, 9), vy: rnd(18, 36), sw: rnd(14, 34), ph: rnd(0, 6.28), sp: rnd(.6, 1.3), r: rnd(0, 6.28), vr: rnd(-1, 1), c: PETALS[(Math.random() * PETALS.length) | 0], a: rnd(.3, .6) });
+      const newSpark = () => ({ x: rnd(0, W), y: rnd(0, H), s: rnd(2, 4), ph: rnd(0, 6.28), sp: rnd(.8, 2), vy: rnd(-4, -10) });
       function size() {
         const dpr = Math.min(devicePixelRatio || 1, 2);
         W = section.clientWidth; H = section.clientHeight;
@@ -234,7 +242,7 @@
         for (const s of sparks) {
           s.y += s.vy * dt; if (s.y < -10) { s.y = H + 10; s.x = rnd(0, W); }
           const tw = (Math.sin(t * s.sp + s.ph) + 1) / 2, r = s.s * (.4 + tw * .8);
-          ctx.save(); ctx.translate(s.x, s.y); ctx.globalAlpha = .15 + tw * .75; ctx.fillStyle = '#e0a526';
+          ctx.save(); ctx.translate(s.x, s.y); ctx.globalAlpha = .1 + tw * .7; ctx.fillStyle = sparkColor;
           ctx.beginPath(); ctx.moveTo(0, -r * 2); ctx.quadraticCurveTo(0, 0, r * 2, 0); ctx.quadraticCurveTo(0, 0, 0, r * 2);
           ctx.quadraticCurveTo(0, 0, -r * 2, 0); ctx.quadraticCurveTo(0, 0, 0, -r * 2); ctx.fill(); ctx.restore();
         }
@@ -253,15 +261,15 @@
       if (watch) new IntersectionObserver(es => { on = es[0].isIntersecting; run(); }).observe(section);
       else { on = true; run(); }
     }
-    particles($('#hero'), small ? 8 : 16, small ? 14 : 26);
-    particles($('#preview'), 0, small ? 10 : 22);
+    particles($('#hero'), small ? 4 : 7, small ? 8 : 14, '#a8802f');
+    particles($('#preview'), 0, small ? 10 : 22, '#e2b04a');
 
-    /* the floating phones lean away from the pointer and drift with the scroll */
+    /* the floating phones lean with the pointer and drift with the scroll */
     const art = $('.phones');
     let tx = 0, ty = 0, ticking = false;
     const lean = () => { ticking = false; art.style.setProperty('--px', tx.toFixed(3)); art.style.setProperty('--py', ty.toFixed(3)); };
     const push = () => { if (!ticking) { ticking = true; requestAnimationFrame(lean); } };
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (mouse) {
       $('#hero').addEventListener('pointermove', e => {
         const r = $('#hero').getBoundingClientRect();
         tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; push();
@@ -269,20 +277,64 @@
     }
     addEventListener('scroll', () => { if (scrollY < innerHeight) { ty = scrollY / innerHeight * 1.6; push(); } }, { passive: true });
 
-    /* the ribbon of function names scrolls slowly (the list is repeated so it never runs out) */
+    /* huge outline names slide across; scrolling makes them run faster (the list is repeated so it never ends) */
     const ribbon = $('.functions'), track = $('.track', ribbon);
     [...track.children].forEach(c => { const copy = c.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.appendChild(copy); });
     ribbon.classList.add('run');
+    let rx = 0, lastY = scrollY, boost = 0, rLast = 0, rRaf = 0, rOn = false;
+    const slide = now => {
+      rRaf = requestAnimationFrame(slide);
+      const dt = Math.min((now - rLast) / 16.7, 3); rLast = now;
+      const dy = scrollY - lastY; lastY = scrollY;
+      boost += (Math.min(Math.abs(dy), 60) * .12 - boost) * .1;
+      rx -= (.45 + boost) * dt;
+      const half = track.scrollWidth / 2;
+      if (-rx >= half) rx += half;
+      track.style.transform = `translate3d(${rx}px,0,0)`;
+    };
+    const rRun = () => { if (rOn && !rRaf) { rLast = performance.now(); lastY = scrollY; rRaf = requestAnimationFrame(slide); } else if (!rOn) { cancelAnimationFrame(rRaf); rRaf = 0; } };
+    if (watch) new IntersectionObserver(es => { rOn = es[0].isIntersecting; rRun(); }).observe(ribbon); else { rOn = true; rRun(); }
+  }
 
-    /* cards catch the light that follows the pointer */
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      document.addEventListener('pointermove', e => {
-        const card = e.target.closest && e.target.closest('.mood, .feat, .pkg');
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      }, { passive: true });
-    }
+  /* the design rail: drag with the mouse (touch screens swipe natively) */
+  const rail = $('#moods');
+  let down = false, sx = 0, sl = 0, moved = 0;
+  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; });
+  addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) { rail.classList.add('drag'); rail.scrollLeft = sl - dx; }
+  });
+  addEventListener('pointerup', () => { down = false; setTimeout(() => rail.classList.remove('drag'), 0); });
+  rail.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  /* a ring follows the mouse and turns into a label over the designs, and buttons lean towards it */
+  if (mouse && !still) {
+    const ring = document.createElement('div');
+    ring.className = 'cursor'; ring.setAttribute('aria-hidden', 'true'); document.body.appendChild(ring);
+    let cx = 0, cy = 0, tx2 = 0, ty2 = 0, going = false;
+    const follow = () => {
+      cx += (tx2 - cx) * .2; cy += (ty2 - cy) * .2;
+      ring.style.transform = `translate(${cx}px,${cy}px)`;
+      if (Math.abs(tx2 - cx) + Math.abs(ty2 - cy) > .1) requestAnimationFrame(follow); else going = false;
+    };
+    document.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      tx2 = e.clientX; ty2 = e.clientY; ring.classList.add('show');
+      if (!going) { going = true; requestAnimationFrame(follow); }
+      const over = e.target.closest && e.target.closest('.mood, .phones');
+      ring.classList.toggle('big', !!over);
+      ring.textContent = over ? (over.classList.contains('mood') ? 'View' : 'Open') : '';
+      ring.classList.toggle('dark', !!(e.target.closest && e.target.closest('.on-dark')));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => ring.classList.remove('show'));
+
+    $$('.btn.fill, .nav-cta').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 10}px ${((e.clientY - r.top) / r.height - .5) * 8}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
   }
 })();
