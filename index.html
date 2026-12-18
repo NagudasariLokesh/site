@@ -5,20 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wedding Invitation Websites · MS Albums Photography</title>
 <meta name="description" content="Animated wedding invitation websites with your photos, music, countdown and venue maps — made by MS Albums Photography and shared in one tap on WhatsApp.">
-<meta name="theme-color" content="#2a0a10">
+<meta name="theme-color" content="#3a0f1c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wedding Invitation Websites · MS Albums Photography">
 <meta property="og:description" content="Animated wedding invitations with your photos, music, countdown and maps, shared in one link.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a0a10'/%3E%3Ctext x='32' y='42' font-size='24' text-anchor='middle' fill='%23e3bd63' font-family='serif' font-weight='bold'%3EMS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Noto+Serif+Telugu:wght@400;600&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add('js');
 </script>
-<link rel="stylesheet" href="gallery.css">
-<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body class="home">
+<body>
 <a class="skip" href="#hero">Skip to content</a>
 
 <!-- ================= HEADER ================= -->
@@ -44,8 +43,8 @@ document.documentElement.classList.add('js');
 <main>
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero">
-  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
-  <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+  <canvas class="fx" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <p class="te">శుభ వివాహ ఆహ్వానం</p>
     <p class="eyebrow">MS Albums Photography · Invitation websites</p>
@@ -61,45 +60,63 @@ document.documentElement.classList.add('js');
       <li>Your song plays on open</li>
     </ul>
   </div>
-  <div class="hero-phone">
-    <button class="env" id="env" type="button" aria-pressed="false" aria-label="Open the sample envelope">
-      <span class="env-halo" aria-hidden="true"></span>
-      <span class="env-back" aria-hidden="true"></span>
-      <span class="env-card" aria-hidden="true">
-        <span class="env-slide on">
+  <!-- the studio's own photos can replace these design previews -->
+  <div class="hero-art">
+    <a class="phones" href="#preview" aria-label="See the sample invitation">
+      <span class="phone side l"><img src="assets/styles/royal-gold.jpg" alt="" width="585" height="1020"></span>
+      <span class="phone side r"><img src="assets/styles/traditional.jpg" alt="" width="585" height="1020"></span>
+      <span class="phone main"><img src="assets/styles/maroon-gold.jpg" alt="" width="585" height="1020"></span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= SAMPLE INVITATION ================= -->
+<section class="preview scallop" id="preview" aria-labelledby="previewTitle">
+  <div class="head reveal">
+    <p class="eyebrow">A sample</p>
+    <h2 id="previewTitle">Open the invitation</h2>
+    <div class="rule"><b>✦</b></div>
+  </div>
+  <canvas class="fx" aria-hidden="true"></canvas>
+  <div class="iv-wrap">
+    <button class="iv" id="env" type="button" aria-pressed="false" aria-label="Open the sample envelope" aria-describedby="ivText">
+      <span class="iv-back" aria-hidden="true"></span>
+      <span class="iv-card" aria-hidden="true">
+        <span class="iv-slide on">
           <span class="te">శుభ వివాహం</span>
-          <span class="env-small">Together with their families</span>
-          <span class="env-names">Bride <i>&amp;</i> Groom</span>
-          <span class="env-small">invite you to celebrate</span>
-          <span class="env-date">✦ Your wedding date ✦</span>
+          <span class="card-small">Together with their families</span>
+          <span class="card-names">Bride <i>&amp;</i> Groom</span>
+          <span class="card-small">invite you to celebrate</span>
+          <span class="card-date">✦ Your wedding date ✦</span>
         </span>
-        <span class="env-slide">
-          <span class="env-icon">🌼</span>
-          <span class="env-head">Haldi &amp; Mehendi</span>
-          <span class="env-small">Turmeric, henna and laughter</span>
-          <span class="env-date">✦ The day before ✦</span>
+        <span class="iv-slide">
+          <span class="iv-icon">🌼</span>
+          <span class="iv-head">Haldi &amp; Mehendi</span>
+          <span class="card-small">Turmeric, henna and laughter</span>
+          <span class="card-date">✦ The day before ✦</span>
         </span>
-        <span class="env-slide">
-          <span class="env-icon">🪔</span>
+        <span class="iv-slide">
+          <span class="iv-icon">🪔</span>
           <span class="te">ముహూర్తం</span>
-          <span class="env-head">The Muhurtham</span>
-          <span class="env-small">A live countdown ticks here</span>
-          <span class="env-date">✦ Days · Hours · Minutes ✦</span>
+          <span class="iv-head">The Muhurtham</span>
+          <span class="card-small">A live countdown ticks here</span>
+          <span class="card-date">✦ Days · Hours · Minutes ✦</span>
         </span>
-        <span class="env-slide">
-          <span class="env-icon">📍</span>
-          <span class="env-head">Reception</span>
-          <span class="env-small">Dinner and blessings</span>
-          <span class="env-small">One tap opens the venue map</span>
-          <span class="env-date">✦ Your venue ✦</span>
+        <span class="iv-slide">
+          <span class="iv-icon">📍</span>
+          <span class="iv-head">Reception</span>
+          <span class="card-small">Dinner and blessings</span>
+          <span class="card-small">One tap opens the venue map</span>
+          <span class="card-date">✦ Your venue ✦</span>
         </span>
-        <span class="env-dots"><i class="on"></i><i></i><i></i><i></i></span>
+        <span class="iv-dots"><i class="on"></i><i></i><i></i><i></i></span>
       </span>
-      <span class="env-front" aria-hidden="true"></span>
-      <span class="env-flap" aria-hidden="true"></span>
-      <span class="env-seal" aria-hidden="true">MS</span>
+      <span class="iv-front" aria-hidden="true"></span>
+      <span class="iv-flap" aria-hidden="true"></span>
+      <span class="iv-seal" aria-hidden="true">MS</span>
     </button>
-    <p class="phone-cap">Tap the envelope to open or close it</p>
+    <p class="iv-cap">Tap the envelope to open or close it</p>
+    <p class="sr-only" id="ivText">The sample shows: Bride and Groom, your wedding date. Haldi and Mehendi, the day before. The Muhurtham, with a live countdown. Reception, dinner and blessings, with a one tap venue map.</p>
   </div>
 </section>
 
@@ -112,45 +129,45 @@ document.documentElement.classList.add('js');
 </div>
 
 <!-- ================= FUNCTIONS MARQUEE ================= -->
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Muhurtham</span><span>Pelli Kuthuru</span><span>Haldi</span><span>Mehendi</span><span>Sangeet</span><span>Reception</span><span>Engagement</span><span>Muhurtham</span><span>Pelli Kuthuru</span><span>Haldi</span><span>Mehendi</span><span>Sangeet</span><span>Reception</span><span>Engagement</span></div></div>
+<div class="functions"><div class="track"><span>Muhurtham</span><span>Pelli Kuthuru</span><span>Haldi</span><span>Mehendi</span><span>Sangeet</span><span>Reception</span><span>Engagement</span></div></div>
 
 <!-- ================= GO TO TEMPLATES ================= -->
-<section class="templates explore" id="explore">
+<section class="explore scallop" id="explore">
   <div class="head reveal">
-    <p class="eyebrow dark">Our collection</p>
+    <p class="eyebrow">Our collection</p>
     <h2>Find your style</h2>
-    <div class="rule dark"><b>✦</b></div>
+    <div class="rule"><b>✦</b></div>
     <p class="sub">Pick a mood and see the designs made for it.</p>
   </div>
   <div class="moods" id="moods"></div>
-  <p class="explore-cta reveal"><a class="btn dark fill big" href="templates.html">View all designs →</a></p>
+  <p class="explore-cta reveal"><a class="btn fill big" href="templates.html">View all designs →</a></p>
 </section>
 
 <!-- ================= WHAT'S INCLUDED ================= -->
-<section class="included" id="included">
+<section class="included scallop" id="included">
   <div class="head reveal">
     <p class="eyebrow">Everything in one link</p>
     <h2>What's included</h2>
     <div class="rule"><b>✦</b></div>
   </div>
   <div class="features">
-    <article class="feat reveal"><span class="ico" aria-hidden="true">📸</span><h3>Your photos</h3><p>Pre-wedding and portrait shots framed beautifully, plus a full gallery guests can zoom into.</p></article>
-    <article class="feat reveal"><span class="ico" aria-hidden="true">♪</span><h3>Your song</h3><p>Pick the music. It fades in softly when your guest opens the invitation.</p></article>
-    <article class="feat reveal"><span class="ico" aria-hidden="true">⏳</span><h3>Live countdown</h3><p>Days, hours and minutes to the muhurtham, ticking in real time.</p></article>
-    <article class="feat reveal"><span class="ico" aria-hidden="true">📍</span><h3>Venue maps</h3><p>One tap opens Google Maps for every function — no more “send location” messages.</p></article>
-    <article class="feat reveal"><span class="ico" aria-hidden="true">📅</span><h3>Add to calendar</h3><p>Guests save the date straight to their phone so nobody forgets.</p></article>
-    <article class="feat reveal"><span class="ico" aria-hidden="true">🪔</span><h3>Telugu &amp; English</h3><p>Blessings, names and family details in the traditional wording you prefer.</p></article>
-    <article class="feat reveal"><span class="ico" aria-hidden="true">📱</span><h3>Mobile first</h3><p>Fast on any Android or iPhone. Nothing to install, nothing to download.</p></article>
-    <article class="feat reveal"><span class="ico" aria-hidden="true">🔗</span><h3>One link</h3><p>Share on WhatsApp, Instagram or print the QR on your card. Same link, everywhere.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><h3>Your photos</h3><p>Pre-wedding and portrait shots framed beautifully, plus a full gallery guests can zoom into.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><h3>Your song</h3><p>Pick the music. It fades in softly when your guest opens the invitation.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></svg></span><h3>Live countdown</h3><p>Days, hours and minutes to the muhurtham, ticking in real time.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Venue maps</h3><p>One tap opens Google Maps for every function — no more “send location” messages.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16V21H4zM4 10h16M8 3v5M16 3v5M12 13v5M9.5 15.5h5"/></svg></span><h3>Add to calendar</h3><p>Guests save the date straight to their phone so nobody forgets.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h12v9H8l-4 3v-3H3zM18 9h3v9h-1v3l-4-3h-6v-2"/></svg></span><h3>Telugu &amp; English</h3><p>Blessings, names and family details in the traditional wording you prefer.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg></span><h3>Mobile first</h3><p>Fast on any Android or iPhone. Nothing to install, nothing to download.</p></article>
+    <article class="feat reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></span><h3>One link</h3><p>Share on WhatsApp, Instagram or print the QR on your card. Same link, everywhere.</p></article>
   </div>
 </section>
 
 <!-- ================= PACKAGES ================= -->
-<section class="packages" id="packages">
+<section class="packages scallop" id="packages">
   <div class="head reveal">
-    <p class="eyebrow dark">Simple pricing</p>
+    <p class="eyebrow">Simple pricing</p>
     <h2>Packages</h2>
-    <div class="rule dark"><b>✦</b></div>
+    <div class="rule"><b>✦</b></div>
     <p class="sub">Starting prices. Final quote depends on how much you want customised.</p>
   </div>
   <!-- SAMPLE PRICES — replace the amounts and lists below with your real packages -->
@@ -164,7 +181,7 @@ document.documentElement.classList.add('js');
         <li>2 photos</li>
         <li>Countdown &amp; map links</li>
       </ul>
-      <a class="btn dark" href="#order" data-pkg="Essential">Choose Essential</a>
+      <a class="btn" href="#order" data-pkg="Essential">Choose Essential</a>
     </article>
     <article class="pkg popular reveal">
       <span class="ribbon">Most popular</span>
@@ -177,7 +194,7 @@ document.documentElement.classList.add('js');
         <li>Add-to-calendar buttons</li>
         <li>Free changes for 7 days</li>
       </ul>
-      <a class="btn dark fill" href="#order" data-pkg="Classic">Choose Classic</a>
+      <a class="btn fill" href="#order" data-pkg="Classic">Choose Classic</a>
     </article>
     <article class="pkg reveal">
       <h3>Royal</h3>
@@ -189,13 +206,13 @@ document.documentElement.classList.add('js');
         <li>QR code for your printed card</li>
         <li>Priority delivery</li>
       </ul>
-      <a class="btn dark" href="#order" data-pkg="Royal">Choose Royal</a>
+      <a class="btn" href="#order" data-pkg="Royal">Choose Royal</a>
     </article>
   </div>
 </section>
 
 <!-- ================= HOW IT WORKS ================= -->
-<section class="how" id="how">
+<section class="how scallop" id="how">
   <div class="head reveal">
     <p class="eyebrow">Simple &amp; quick</p>
     <h2>How it works</h2>
@@ -210,11 +227,11 @@ document.documentElement.classList.add('js');
 </section>
 
 <!-- ================= ORDER FORM ================= -->
-<section class="order" id="order">
+<section class="order scallop" id="order">
   <div class="head reveal">
-    <p class="eyebrow dark">Let's begin</p>
+    <p class="eyebrow">Let's begin</p>
     <h2>Start your invitation</h2>
-    <div class="rule dark"><b>✦</b></div>
+    <div class="rule"><b>✦</b></div>
     <p class="sub">Fill what you know — you can send the rest later. This opens WhatsApp with your details ready to send.</p>
   </div>
 
@@ -260,13 +277,13 @@ document.documentElement.classList.add('js');
       <textarea id="fNotes" name="notes" rows="3" placeholder="Song name, language (Telugu / English), functions to include, special requests…"></textarea>
     </label>
     <p class="form-error" id="formError" role="alert" hidden></p>
-    <button class="btn dark fill big" type="submit">Send on WhatsApp</button>
+    <button class="btn fill big" type="submit">Send on WhatsApp</button>
     <p class="form-note" id="formNote" hidden></p>
   </form>
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="faq" id="faq">
+<section class="faq scallop" id="faq">
   <div class="head reveal">
     <p class="eyebrow">Good to know</p>
     <h2>Questions, answered</h2>
@@ -284,10 +301,10 @@ document.documentElement.classList.add('js');
 </section>
 
 <!-- ================= ABOUT / CONTACT ================= -->
-<section class="about" id="contact">
+<section class="about scallop" id="contact">
   <div class="about-box reveal">
-    <span class="mark big">MS</span>
-    <p class="eyebrow dark">About the studio</p>
+    <span class="mark">MS</span>
+    <p class="eyebrow">About the studio</p>
     <h2>MS Albums Photography</h2>
     <div class="rule"><b>✦</b></div>
     <p class="about-text">We photograph weddings and design the albums that hold them. Your invitation is the first thing your guests see of your wedding, so we build it with the same care as your photographs — using your own pictures, in your own style.</p>
@@ -296,13 +313,14 @@ document.documentElement.classList.add('js');
 </section>
 </main>
 
-<footer>
-  <span class="mark small">MS</span>
+<footer class="scallop">
+  <span class="mark">MS</span>
   <p class="foot-name">MS Albums Photography</p>
   <p class="foot-sub" id="footSub">Wedding photography &amp; invitation websites</p>
   <nav class="foot-nav" aria-label="Footer">
     <a href="templates.html">Templates</a><a href="#packages">Packages</a><a href="#order">Order</a><a href="#faq">FAQ</a>
   </nav>
+  <p class="credit"><a href="assets/photos/CREDITS.txt">Sample photo credits</a></p>
   <p class="copy">&copy; <span id="year"></span> MS Albums Photography. All rights reserved.</p>
 </footer>
 
@@ -312,6 +330,6 @@ document.documentElement.classList.add('js');
 </div>
 
 <script src="gallery.js"></script>
-<script src="fx.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

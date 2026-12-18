@@ -207,8 +207,7 @@ const lazy = 'IntersectionObserver' in window ? new IntersectionObserver(es => e
 }), { rootMargin: '150px' }) : null;
 
 /* ---------- state ---------- */
-const params = new URLSearchParams(location.search);
-const wanted = params.get('style');
+const wanted = new URLSearchParams(location.search).get('style');
 const state = { style: TEMPLATES.some(t => t.style === wanted) ? wanted : 'All', hideDrafts: SETTINGS.hideDraftsByDefault };
 let visible = [];
 
@@ -249,8 +248,8 @@ function cardHtml(t) {
       <h3>${esc(t.title)}</h3>
       <p>${esc(t.desc)}</p>
       <div class="actions">
-        <button class="btn dark" type="button" data-open="${esc(t.folder)}">Preview</button>
-        <button class="btn dark fill" type="button" data-pick="${esc(t.folder)}"${isLive(t) ? '' : ' disabled title="This version is not complete"'}>Choose this</button>
+        <button class="btn" type="button" data-open="${esc(t.folder)}">Preview</button>
+        <button class="btn fill" type="button" data-pick="${esc(t.folder)}"${isLive(t) ? '' : ' disabled title="This version is not complete"'}>Choose this</button>
       </div>
     </div>
   </article>`;
@@ -279,28 +278,11 @@ if (grid) grid.addEventListener('keydown', e => {
   if (shot && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(shot.dataset.open); }
 });
 
-/* ---------- order form: choose a design ---------- */
-const fTemplate = $('#fTemplate');
-if (fTemplate) fTemplate.innerHTML = '<option value="">Not sure yet — suggest one for me</option>' +
-  TEMPLATES.filter(isLive).map(t => `<option value="${esc(t.folder)}">${esc(t.title)}</option>`).join('');
-
+/* "Choose this" goes to the order form on the home page, with the design filled in */
 function pickTemplate(folder) {
-  if (!fTemplate) {                  // templates page: go to the order form on the home page
-    const url = 'index.html?design=' + encodeURIComponent(folder) + '#order';
-    if (history.state && history.state.preview) location.replace(url); else location.href = url;
-    return;
-  }
-  closeModal();
-  fTemplate.value = folder;
-  $('#order').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  setTimeout(() => $('#fGroom').focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+  const url = 'index.html?design=' + encodeURIComponent(folder) + '#order';
+  if (history.state && history.state.preview) location.replace(url); else location.href = url;
 }
-
-/* arriving from the templates page with a design already chosen */
-if (fTemplate && TEMPLATES.some(t => t.folder === params.get('design') && isLive(t))) fTemplate.value = params.get('design');
-
-/* package buttons -> form */
-$$('[data-pkg]').forEach(a => a.addEventListener('click', () => { $('#fPackage').value = a.dataset.pkg; }));
 
 /* ---------- preview modal ---------- */
 const modal = $('#modal'), mFrame = $('#mFrame');
@@ -403,70 +385,7 @@ if (modal) {
   });
 }
 
-/* ---------- order form: send on WhatsApp ---------- */
-const form = $('#orderForm');
-if (form) {
-  const formError = $('#formError'), formNote = $('#formNote');
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  $('#fDate').min = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-
-  function niceDate(v) {
-    if (!v) return '';
-    const d = new Date(v + 'T00:00:00');
-    return isNaN(d) ? v : d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  }
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    formError.hidden = true; formNote.hidden = true;
-    const req = ['#fGroom', '#fBride', '#fName', '#fPhone'].map(s => $(s));
-    let bad = null;
-    req.forEach(el => { const empty = !el.value.trim(); el.classList.toggle('invalid', empty); if (empty && !bad) bad = el; });
-    const phone = $('#fPhone').value.replace(/\D/g, '');
-    if (!bad && phone.length < 10) { $('#fPhone').classList.add('invalid'); bad = $('#fPhone'); }
-    if (bad) {
-      formError.textContent = bad === $('#fPhone') && $('#fPhone').value.trim() ? 'Please enter a valid 10-digit phone number.' : 'Please fill the fields marked with *.';
-      formError.hidden = false; bad.focus(); return;
-    }
-    const t = TEMPLATES.find(x => x.folder === fTemplate.value);
-    const lines = [
-      `Hi ${STUDIO.name}, I would like a wedding invitation website.`, '',
-      `Design: ${t ? t.title + ' (' + t.folder + ')' : 'Not sure yet — please suggest'}`,
-      `Package: ${$('#fPackage').value}`,
-      `Groom: ${$('#fGroom').value.trim()}`,
-      `Bride: ${$('#fBride').value.trim()}`,
-      `Wedding date: ${niceDate($('#fDate').value) || 'To be confirmed'}`,
-      `Venue: ${$('#fVenue').value.trim() || 'To be confirmed'}`,
-      `My name: ${$('#fName').value.trim()}`,
-      `My phone: ${$('#fPhone').value.trim()}`
-    ];
-    const notes = $('#fNotes').value.trim();
-    if (notes) lines.push('', `Notes: ${notes}`);
-    const text = lines.join('\n');
-
-    if (STUDIO.whatsapp) {
-      window.open('https://wa.me/' + STUDIO.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-      formNote.textContent = 'WhatsApp should have opened with your details. If it did not, copy this message and send it to us:\n\n' + text;
-    } else {
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {});
-      formNote.textContent = 'Our WhatsApp number is not set up yet. Your message is below — please copy it and send it to us:\n\n' + text;
-    }
-    formNote.hidden = false;
-  });
-  $$('input,textarea', form).forEach(el => el.addEventListener('input', () => el.classList.remove('invalid')));
-}
-
-/* ---------- home: one tile per style, linking to the filtered templates page ---------- */
-const moods = $('#moods');
-if (moods) {
-  const ICONS = { 'Maroon & Gold': '🪔', 'Emerald & Gold': '🌿', 'Sage & Gold': '🌸', 'Cream & Maroon': '💍', 'Royal & Gold': '👑', 'Colourful': '🎉', 'Traditional': '🛕', 'Dark & Dramatic': '🎆', 'Nature & Boho': '🍃' };
-  moods.innerHTML = [...new Set(TEMPLATES.map(t => t.style))].map(s => {
-    const n = TEMPLATES.filter(t => t.style === s).length;
-    return `<a class="mood reveal" href="templates.html?style=${encodeURIComponent(s)}"><span aria-hidden="true">${ICONS[s] || '✦'}</span><b>${esc(s)}</b><small>${n} design${n > 1 ? 's' : ''}</small></a>`;
-  }).join('');
-}
-
-/* ---------- header: mobile menu + active link ---------- */
+/* ---------- header: mobile menu ---------- */
 const burger = $('#burger'), nav = $('#nav');
 function setMenu(open) {
   nav.classList.toggle('open', open);
@@ -477,53 +396,46 @@ burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')))
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false); });
 
-if ('IntersectionObserver' in window) {
-  const links = $$('#nav a[href^="#"]');
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach(a => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
+/* ---------- scroll reveal ---------- */
+const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+}), { threshold: 0.12 }) : null;
+/* siblings are staggered so cards slide up one after another */
+const siblings = new Map();
+function reveal(el) {
+  if (!revealer) return el.classList.add('in');
+  const n = siblings.get(el.parentElement) || 0;
+  siblings.set(el.parentElement, n + 1);
+  el.style.setProperty('--i', Math.min(n, 6));
+  revealer.observe(el);
+}
+$$('.reveal').forEach(reveal);
 
-  /* scroll reveal */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  /* stagger siblings so cards slide up one after another */
-  const seen = new Map();
-  $$('.reveal').forEach(el => {
-    const n = seen.get(el.parentElement) || 0;
-    seen.set(el.parentElement, n + 1);
-    el.style.setProperty('--i', Math.min(n, 6));
-    io.observe(el);
-  });
-} else {
-  $$('.reveal').forEach(el => el.classList.add('in'));
+/* ---------- thin scroll progress line ---------- */
+if (!reduceMotion) {
+  const bar = document.createElement('div');
+  bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  const progress = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+  };
+  addEventListener('scroll', progress, { passive: true });
+  progress();
 }
 
-/* ---------- contact buttons / footer ---------- */
-const cb = $('#contactBtns');
-const addBtn = (label, href, fill) => {
-  if (!cb) return;                 // contact box is on the home page only
-  const a = document.createElement('a');
-  a.className = 'btn dark' + (fill ? ' fill' : '');
-  a.textContent = label; a.href = href;
-  if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
-  cb.appendChild(a);
-};
-if (STUDIO.whatsapp) addBtn('WhatsApp us', 'https://wa.me/' + STUDIO.whatsapp + '?text=' + encodeURIComponent(`Hi ${STUDIO.name}, I would like to know more about your wedding invitation websites.`), true);
-if (STUDIO.phone) addBtn('Call', 'tel:' + STUDIO.phone.replace(/\s/g, ''));
-if (STUDIO.instagram) addBtn('Instagram', STUDIO.instagram);
-if (STUDIO.email) addBtn('Email', 'mailto:' + STUDIO.email);
+/* ---------- contact links and footer ---------- */
+const ENQUIRY = `Hi ${STUDIO.name}, I would like to know more about your wedding invitation websites.`;
+const waUrl = text => 'https://wa.me/' + STUDIO.whatsapp + '?text=' + encodeURIComponent(text);
+const telUrl = () => 'tel:' + STUDIO.phone.replace(/\s/g, '');
 if (STUDIO.location) $('#footSub').textContent = STUDIO.location;
 $('#year').textContent = new Date().getFullYear();
-if ($('#statCount')) $('#statCount').textContent = TEMPLATES.length;
 
 /* floating WhatsApp + call buttons */
 if (STUDIO.whatsapp || STUDIO.phone) {
   const wa = $('#fabWa'), call = $('#fabCall');
-  if (STUDIO.whatsapp) wa.href = 'https://wa.me/' + STUDIO.whatsapp + '?text=' + encodeURIComponent(`Hi ${STUDIO.name}, I would like to know more about your wedding invitation websites.`); else wa.hidden = true;
-  if (STUDIO.phone) call.href = 'tel:' + STUDIO.phone.replace(/\s/g, ''); else call.hidden = true;
+  if (STUDIO.whatsapp) wa.href = waUrl(ENQUIRY); else wa.hidden = true;
+  if (STUDIO.phone) call.href = telUrl(); else call.hidden = true;
   $('#floatContact').hidden = false;
 }
 
@@ -560,92 +472,22 @@ const music = (function () {
   };
 })();
 
-/* ---------- hero: parallax + falling petals and sparkles ---------- */
-(function () {
-  const hero = $('#hero'), bg = $('#heroBg'), cv = $('#heroFx');
-  if (!hero || reduceMotion) return;
-
-  /* parallax: background drifts slower than the page, the phone a touch slower than the text */
-  let ticking = false, heroOn = true;
-  function parallax() {
-    ticking = false;
-    const y = Math.min(scrollY, hero.offsetHeight);
-    bg.style.setProperty('--py', (y * 0.3) + 'px');
-    hero.style.setProperty('--py2', (y * -0.06) + 'px');
+/* ---------- templates page: a little burst of gold wherever the visitor taps ---------- */
+if (grid && !reduceMotion && Element.prototype.animate) addEventListener('click', e => {
+  if (!e.clientX && !e.clientY) return;                       // keyboard "clicks"
+  if (e.target.closest('input, select, textarea, label')) return;
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark'; s.textContent = i % 2 ? '✦' : '❀'; s.setAttribute('aria-hidden', 'true');
+    s.style.left = e.clientX - 7 + 'px'; s.style.top = e.clientY - 9 + 'px';
+    document.body.appendChild(s);
+    const a = (i / 10) * Math.PI * 2, d = 30 + Math.random() * 40;
+    s.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 24}px) rotate(${Math.random() * 240}deg) scale(.3)`, opacity: 0 }
+    ], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => s.remove();
   }
-  addEventListener('scroll', () => { if (!ticking && heroOn) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
-
-  /* particles */
-  const ctx = cv.getContext('2d');
-  const small = matchMedia('(max-width: 700px)').matches;
-  const NP = small ? 9 : 16, NS = small ? 14 : 26;
-  const PETALS = ['#e8a0a8', '#f2c1c7', '#f0b24a', '#e7873a', '#d96b7a'];
-  let W = 0, H = 0, dpr = 1, last = 0, raf = 0, petals = [], sparks = [];
-  const rnd = (a, b) => a + Math.random() * (b - a);
-
-  function newPetal(top) { return { x: rnd(0, W), y: top ? rnd(-H, 0) : rnd(0, H), s: rnd(7, 13), vy: rnd(22, 46), sw: rnd(14, 38), ph: rnd(0, 6.28), sp: rnd(.6, 1.4), r: rnd(0, 6.28), vr: rnd(-1.2, 1.2), c: PETALS[(Math.random() * PETALS.length) | 0], a: rnd(.45, .8) }; }
-  function newSpark() { return { x: rnd(0, W), y: rnd(0, H), s: rnd(2, 5.5), ph: rnd(0, 6.28), sp: rnd(.8, 2.2), vy: rnd(-4, -12) }; }
-
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = hero.clientWidth; H = hero.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!petals.length) { petals = Array.from({ length: NP }, () => newPetal(false)); sparks = Array.from({ length: NS }, newSpark); }
-  }
-
-  function drawPetal(p) {
-    ctx.save();
-    ctx.translate(p.x, p.y); ctx.rotate(p.r);
-    ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-    ctx.beginPath();
-    ctx.moveTo(0, -p.s);
-    ctx.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .7, p.s * .7, 0, p.s);
-    ctx.bezierCurveTo(-p.s * .7, p.s * .7, -p.s * .9, -p.s * .5, 0, -p.s);
-    ctx.fill();
-    ctx.restore();
-  }
-  function drawSpark(s, t) {
-    const tw = (Math.sin(t * s.sp + s.ph) + 1) / 2;        // 0..1 twinkle
-    const r = s.s * (.4 + tw * .8);
-    ctx.save();
-    ctx.translate(s.x, s.y);
-    ctx.globalAlpha = .15 + tw * .75;
-    ctx.fillStyle = '#f6dc8d';
-    ctx.beginPath();                                        // four-point star
-    ctx.moveTo(0, -r * 2); ctx.quadraticCurveTo(0, 0, r * 2, 0);
-    ctx.quadraticCurveTo(0, 0, 0, r * 2); ctx.quadraticCurveTo(0, 0, -r * 2, 0);
-    ctx.quadraticCurveTo(0, 0, 0, -r * 2); ctx.fill();
-    ctx.restore();
-  }
-
-  function frame(now) {
-    raf = requestAnimationFrame(frame);
-    const dt = Math.min((now - last) / 1000, .05); last = now;
-    const t = now / 1000;
-    ctx.clearRect(0, 0, W, H);
-    for (const s of sparks) {
-      s.y += s.vy * dt;
-      if (s.y < -10) { s.y = H + 10; s.x = rnd(0, W); }
-      drawSpark(s, t);
-    }
-    for (const p of petals) {
-      p.y += p.vy * dt; p.r += p.vr * dt;
-      p.x += Math.sin(t * p.sp + p.ph) * p.sw * dt;
-      if (p.y > H + 20) Object.assign(p, newPetal(true), { y: -20 });
-      drawPetal(p);
-    }
-  }
-  function start() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  function stop() { cancelAnimationFrame(raf); raf = 0; }
-
-  size();
-  if ('ResizeObserver' in window) new ResizeObserver(size).observe(hero); else addEventListener('resize', size);
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : (heroOn && start()));
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => { heroOn = es[0].isIntersecting; heroOn ? (start(), parallax()) : stop(); }).observe(hero);
-  } else start();
-})();
+});
 
 /* ---------- go ---------- */
 buildChips();

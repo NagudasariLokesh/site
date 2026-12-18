@@ -16,7 +16,6 @@
 document.documentElement.classList.add('js');
 </script>
 <link rel="stylesheet" href="gallery.css">
-<link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <a class="skip" href="#templates">Skip to templates</a>
@@ -41,14 +40,14 @@ document.documentElement.classList.add('js');
   </div>
 </header>
 
-<main class="page-templates">
+<main>
 <!-- ================= TEMPLATES ================= -->
 <section class="templates" id="templates">
-  <p class="back-home"><a class="btn dark" href="index.html">← Back to home</a></p>
+  <p class="back-home"><a class="btn" href="index.html">← Back to home</a></p>
   <div class="head reveal">
-    <p class="eyebrow dark">Our collection</p>
+    <p class="eyebrow">Our collection</p>
     <h1 class="page-title">Choose your design</h1>
-    <div class="rule dark"><b>✦</b></div>
+    <div class="rule"><b>✦</b></div>
     <p class="sub">Tap <em>Preview</em> to open any design in a phone, exactly as your guests will see it.</p>
   </div>
 
@@ -90,15 +89,15 @@ document.documentElement.classList.add('js');
         </div>
       </div>
       <div class="modal-info">
-        <p class="eyebrow dark" id="mStyle"></p>
+        <p class="eyebrow" id="mStyle"></p>
         <h3 id="mTitle"></h3>
         <p class="m-tags" id="mTags"></p>
         <p class="m-warn" id="mWarn" hidden></p>
         <p id="mDesc"></p>
         <ul class="m-feats" id="mFeats"></ul>
         <div class="m-actions">
-          <button class="btn dark fill" type="button" id="mChoose">Choose this design</button>
-          <a class="btn dark" id="mOpen" target="_blank" rel="noopener" href="#">Open full page</a>
+          <button class="btn fill" type="button" id="mChoose">Choose this design</button>
+          <a class="btn" id="mOpen" target="_blank" rel="noopener" href="#">Open full page</a>
         </div>
         <p class="m-hint">Swipe, or use the ← → keys, to see other designs</p>
         <div class="m-nav">
@@ -113,6 +112,5 @@ document.documentElement.classList.add('js');
 </div>
 
 <script src="gallery.js"></script>
-<script src="fx.js"></script>
 </body>
 </html>
